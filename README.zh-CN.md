@@ -1,16 +1,16 @@
-# Remote Code
+# Herdr Web
 
-**纯浏览器、零安装的 AI 编程助手远程控制台：随时用手机或电脑网页管理 Codex、Claude Code、Grok、Kimi Code、OpenCode、Cursor 会话，支持持久化任务队列、实时终端与远程文件管理。**
+**面向 [Herdr](https://github.com/herdr-dev/herdr) 的纯浏览器、零安装 AI 编程助手远程工作台：随时用手机或电脑网页管理 Codex、Claude Code、Grok、Kimi Code、OpenCode、Cursor 会话，支持持久化任务队列、实时终端与远程文件管理。**
 
 [English](./README.md) | 简体中文
 
 ---
 
-## 为什么做 Remote Code？
+## 为什么做 Herdr Web？
 
 AI 编程助手大多运行在本地终端里，离开电脑后想查看进度、审批确认、排队下发后续任务或查看改动文件非常麻烦；在手机上，传统组网方案又常与代理 VPN 冲突。
 
-**Remote Code** 将本地 [Herdr](https://github.com/herdr-dev/herdr) 命名会话封装为一个轻量、经过鉴权的 HTTPS 网页工作台：
+**Herdr Web** 将本地 [Herdr](https://github.com/herdr-dev/herdr) 命名会话封装为一个轻量、经过鉴权的 HTTPS 网页工作台：
 
 - **纯网页零安装**：手机浏览器或添加到主屏幕即可使用，走标准 HTTPS，与手机 VPN 天然共存。
 - **多 AI 编程助手统一管理**：原生适配 **Codex CLI**、**Claude Code**、**Grok**、**Kimi Code**、**OpenCode**、**Cursor**，提供会话目录、工作区卡片、实时对话流、上下文状态和原生撤回/交互选项。
@@ -26,8 +26,8 @@ AI 编程助手大多运行在本地终端里，离开电脑后想查看进度�
 ### 1. 克隆并安装依赖
 
 ```bash
-git clone https://github.com/0xnuu/remote-code.git
-cd remote-code
+git clone https://github.com/0xnuu/herdr-web.git
+cd herdr-web
 ./scripts/setup.sh
 ```
 
@@ -47,7 +47,7 @@ HERDR_SESSION=remote-code
 # 终端 1：启动独立的 Herdr 命名会话
 herdr --session remote-code server
 
-# 终端 2：启动 Remote Code API
+# 终端 2：启动 Herdr Web 后端服务
 ./scripts/start-dev.sh
 ```
 

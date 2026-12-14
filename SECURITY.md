@@ -2,7 +2,7 @@
 
 ## Security Model
 
-Remote Code provides authenticated remote access to local AI coding agents, a terminal bridge, and a file manager scoped to `FILE_ROOT`. Because it exposes powerful workstation capabilities, please keep the following invariants in mind:
+Herdr Web provides authenticated remote access to local AI coding agents, a terminal bridge, and a file manager scoped to `FILE_ROOT`. Because it exposes powerful workstation capabilities, please keep the following invariants in mind:
 
 - **Authentication is mandatory**: All workspace, runtime, terminal WebSocket, and file APIs require a valid Portal session cookie. Environment bypass flags are intentionally inert.
 - **Same-origin enforcement**: Authenticated write endpoints and WebSocket terminal upgrades enforce exact Origin validation and revalidate session state while connected.

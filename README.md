@@ -1,16 +1,16 @@
-# Remote Code
+# Herdr Web
 
-**A zero-install, mobile-first web workspace for controlling CLI AI coding agents (Codex, Claude Code, Grok, Kimi Code, OpenCode, Cursor), persistent background task queues, live terminals, and workstation files from any browser.**
+**A zero-install, mobile-first web workspace for [Herdr](https://github.com/herdr-dev/herdr) — control CLI AI coding agents (Codex, Claude Code, Grok, Kimi Code, OpenCode, Cursor), persistent background task queues, live terminals, and workstation files from any browser.**
 
 English | [简体中文](./README.zh-CN.md)
 
 ---
 
-## Why Remote Code?
+## Why Herdr Web?
 
 Modern AI coding agents run locally in your terminal, which makes monitoring long tasks, approving prompts, queuing follow-up work, or inspecting generated files away from your desk painful — especially on mobile where VPNs often conflict with mesh-VPN clients.
 
-**Remote Code** wraps your local [Herdr](https://github.com/herdr-dev/herdr) named sessions behind a lightweight, authenticated HTTPS web interface:
+**Herdr Web** wraps your local [Herdr](https://github.com/herdr-dev/herdr) named sessions behind a lightweight, authenticated HTTPS web interface:
 
 - **Zero mobile app required** — Open in Safari, Chrome, or Add-to-Home-Screen PWA; works cleanly alongside mobile VPNs over standard HTTPS (LAN, reverse proxy, or Cloudflare Tunnel).
 - **First-class multi-agent support** — Unified workspace cards, live transcripts, HUD status, slash-command completion, and native rewind/choice handling for **Codex CLI**, **Claude Code**, **Grok**, **Kimi Code**, **OpenCode**, and **Cursor**.
@@ -54,8 +54,8 @@ For deeper architectural invariants, see [docs/architecture.md](./docs/architect
 ### 1. Clone and install dependencies
 
 ```bash
-git clone https://github.com/0xnuu/remote-code.git
-cd remote-code
+git clone https://github.com/0xnuu/herdr-web.git
+cd herdr-web
 ./scripts/setup.sh
 ```
 
@@ -71,9 +71,9 @@ FILE_ROOT=~/workspace
 HERDR_SESSION=remote-code
 ```
 
-### 3. Start Herdr and the Remote Code API
+### 3. Start Herdr and the Herdr Web API
 
-Start a dedicated named Herdr session for Remote Code:
+Start a dedicated named Herdr session for Herdr Web:
 
 ```bash
 herdr --session remote-code server
@@ -108,7 +108,7 @@ Point `terminal-web/nginx.conf` (`$web_root`) to your built `terminal-web/dist/`
 
 ## Development & Verification
 
-Remote Code ships with comprehensive backend, frontend, build, and XSS-audit test suites:
+Herdr Web ships with comprehensive backend, frontend, build, and XSS-audit test suites:
 
 ```bash
 # Python syntax compilation

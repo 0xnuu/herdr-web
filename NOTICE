@@ -1,11 +1,11 @@
-Remote Code
+Herdr Web
 Copyright 2026 0xnuu
 
 This product integrates over process/socket boundaries with external tools and
 includes the following third-party open-source components:
 
 - Herdr protocol schemas (Apache-2.0) — used solely for local IPC validation;
-  Remote Code invokes the user-installed Herdr CLI/socket over a process boundary.
+  Herdr Web invokes the user-installed Herdr CLI/socket over a process boundary.
 - DOMPurify (Apache-2.0 / MPL-2.0) — client-side HTML sanitization.
 - xterm.js & @xterm/addon-fit (MIT) — browser terminal emulator.
 - JetBrains Mono, Maple Mono, and Sarasa Mono SC fonts — see

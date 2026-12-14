@@ -2,7 +2,7 @@
 
 ## Overview
 
-Remote Code separates concerns across three thin layers:
+Herdr Web separates concerns across three thin layers:
 
 1. **Reverse Proxy (`terminal-web/nginx.conf`)**
    - Serves immutable content-hashed frontend assets and applies strict CSP / `X-Content-Type-Options` headers.
@@ -25,4 +25,4 @@ Remote Code separates concerns across three thin layers:
 - **Exact Session Identity**: Agent adapters bind to exact native session IDs reported by Herdr/CLI hooks and never guess sessions from directory recency or pane labels.
 - **Durable Queue Execution**: Simple queue mode preserves prompt text verbatim, advances only on verified durable completion, and pauses without automatic replay on uncertain delivery.
 - **Strict Auth & Origin Boundaries**: Every non-public route requires a valid Portal session cookie; state-changing browser requests enforce same-origin validation; WebSocket terminal sessions revalidate authorization continuously.
-- **Herdr Process Boundary**: Remote Code interacts with Herdr strictly over its CLI and Unix domain socket protocol, validated against pinned schemas under `docs/vendor/herdr/`.
+- **Herdr Process Boundary**: Herdr Web interacts with Herdr strictly over its CLI and Unix domain socket protocol, validated against pinned schemas under `docs/vendor/herdr/`.

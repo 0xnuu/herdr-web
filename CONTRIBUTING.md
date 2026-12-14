@@ -1,6 +1,6 @@
-# Contributing to Remote Code
+# Contributing to Herdr Web
 
-Thank you for your interest in contributing to Remote Code!
+Thank you for your interest in contributing to Herdr Web!
 
 ## Project Layout
 
