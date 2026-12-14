@@ -1,0 +1,20 @@
+{
+  "protocol_version": 2,
+  "backend": "codex",
+  "pane_id": "%pct",
+  "session_id": "sess-pct",
+  "state": {"status": "streaming"},
+  "hud": {
+    "runtime": {
+      "model": {"id": "gpt-pct", "label": "gpt-pct", "source": "session", "available": true},
+      "context": {"used_tokens": null, "limit_tokens": null, "percent": 25, "output_tokens": null, "source": "token_count", "available": true},
+      "usage": {
+        "available": true,
+        "five_hour": {"used_percent": 0, "window_minutes": 300, "resets_at": null, "available": true},
+        "week": {"used_percent": null, "window_minutes": 10080, "resets_at": "2026-07-20T00:00:00+08:00", "available": false}
+      }
+    }
+  },
+  "page": {"kind": "snapshot", "has_more_before": false, "before_cursor": null, "after_cursor": null, "reset_required": false},
+  "messages": []
+}

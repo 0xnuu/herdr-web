@@ -1,0 +1,6 @@
+{
+  "primaryModelId": "grok-4",
+  "contextTokensUsed": 4200,
+  "contextWindowTokens": 128000,
+  "contextWindowUsage": 3.28
+}

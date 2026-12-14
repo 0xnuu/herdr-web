@@ -1,0 +1,1939 @@
+{
+  "components": {
+    "schemas": {
+      "Body_upload_attachment_term_runtime_panes__pane_id__attachments_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_attachment_term_runtime_panes__pane_id__attachments_post",
+        "type": "object"
+      },
+      "Body_upload_upload_post": {
+        "properties": {
+          "file": {
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "type": "string"
+          },
+          "path": {
+            "default": "",
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_upload_post",
+        "type": "object"
+      },
+      "DirectoryCreateRequest": {
+        "properties": {
+          "path": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "title": "DirectoryCreateRequest",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "KeysRequest": {
+        "properties": {
+          "keys": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "title": "Keys",
+            "type": "array"
+          },
+          "pane_id": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Pane Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pane_id",
+          "keys"
+        ],
+        "title": "KeysRequest",
+        "type": "object"
+      },
+      "PaneCreateRequest": {
+        "properties": {
+          "command": {
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Command",
+            "type": "string"
+          },
+          "cwd": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Cwd",
+            "type": "string"
+          },
+          "runtime": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Runtime",
+            "type": "string"
+          },
+          "workspace_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "runtime",
+          "workspace_id",
+          "command",
+          "cwd"
+        ],
+        "title": "PaneCreateRequest",
+        "type": "object"
+      },
+      "PaneNameSuggestionRequest": {
+        "properties": {
+          "apply": {
+            "default": true,
+            "title": "Apply",
+            "type": "boolean"
+          }
+        },
+        "title": "PaneNameSuggestionRequest",
+        "type": "object"
+      },
+      "PaneRenameRequest": {
+        "properties": {
+          "label": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "title": "PaneRenameRequest",
+        "type": "object"
+      },
+      "PaneRequest": {
+        "properties": {
+          "pane_id": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Pane Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pane_id"
+        ],
+        "title": "PaneRequest",
+        "type": "object"
+      },
+      "ScrollRequest": {
+        "properties": {
+          "amount": {
+            "default": 1,
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Amount",
+            "type": "integer"
+          },
+          "direction": {
+            "title": "Direction",
+            "type": "string"
+          },
+          "pane_id": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Pane Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pane_id",
+          "direction"
+        ],
+        "title": "ScrollRequest",
+        "type": "object"
+      },
+      "SendRequest": {
+        "properties": {
+          "pane_id": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Pane Id",
+            "type": "string"
+          },
+          "submit": {
+            "default": true,
+            "title": "Submit",
+            "type": "boolean"
+          },
+          "text": {
+            "maxLength": 65536,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pane_id",
+          "text"
+        ],
+        "title": "SendRequest",
+        "type": "object"
+      },
+      "TargetRequest": {
+        "properties": {
+          "backend": {
+            "default": "unknown",
+            "maxLength": 32,
+            "title": "Backend",
+            "type": "string"
+          },
+          "pane_id": {
+            "maxLength": 512,
+            "minLength": 1,
+            "title": "Pane Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pane_id"
+        ],
+        "title": "TargetRequest",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WorkspaceCloseRequest": {
+        "properties": {
+          "runtime": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Runtime",
+            "type": "string"
+          },
+          "workspace_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "runtime",
+          "workspace_id"
+        ],
+        "title": "WorkspaceCloseRequest",
+        "type": "object"
+      },
+      "WorkspaceRenameRequest": {
+        "properties": {
+          "label": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "runtime": {
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "Runtime",
+            "type": "string"
+          },
+          "workspace_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Workspace Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "runtime",
+          "workspace_id",
+          "label"
+        ],
+        "title": "WorkspaceRenameRequest",
+        "type": "object"
+      },
+      "WorkspaceRequest": {
+        "properties": {
+          "cwd": {
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Cwd",
+            "type": "string"
+          },
+          "label": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Label",
+            "type": "string"
+          },
+          "runtime": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runtime"
+          }
+        },
+        "required": [
+          "cwd",
+          "label"
+        ],
+        "title": "WorkspaceRequest",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Remote Code Herdr API",
+    "version": "5"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/tunnel": {
+      "get": {
+        "operationId": "tunnels_api_tunnel_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Tunnels",
+        "tags": [
+          "system"
+        ]
+      },
+      "post": {
+        "operationId": "set_tunnel_api_tunnel_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Payload",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Set Tunnel",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/command/state": {
+      "get": {
+        "operationId": "state_command_state_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "State",
+        "tags": [
+          "command"
+        ]
+      }
+    },
+    "/command/workers/registry": {
+      "get": {
+        "operationId": "workers_command_workers_registry_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Workers",
+        "tags": [
+          "command"
+        ]
+      }
+    },
+    "/download": {
+      "get": {
+        "operationId": "download_download_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "title": "Path",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Download",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/log": {
+      "post": {
+        "operationId": "append_event_log_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Append Event",
+        "tags": [
+          "logs"
+        ]
+      }
+    },
+    "/log/today": {
+      "get": {
+        "operationId": "today_log_today_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Today",
+        "tags": [
+          "logs"
+        ]
+      }
+    },
+    "/ls": {
+      "get": {
+        "operationId": "list_directory_ls_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "path",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Path",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Directory",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/mkdir": {
+      "post": {
+        "operationId": "make_directory_mkdir_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Body",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Make Directory",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/ping": {
+      "get": {
+        "operationId": "ping_ping_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Ping",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/portal-auth/check": {
+      "get": {
+        "operationId": "check_portal_auth_check_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Check",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/portal-auth/login": {
+      "post": {
+        "operationId": "login_portal_auth_login_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Login",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/portal-auth/logout": {
+      "post": {
+        "operationId": "logout_portal_auth_logout_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Logout",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/proxy": {
+      "get": {
+        "operationId": "localhost_proxy_proxy_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "schema": {
+              "title": "Url",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Localhost Proxy",
+        "tags": [
+          "proxy"
+        ]
+      }
+    },
+    "/read": {
+      "get": {
+        "operationId": "read_file_read_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "title": "Path",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Read File",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/rm": {
+      "delete": {
+        "operationId": "remove_rm_delete",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "path",
+            "required": true,
+            "schema": {
+              "title": "Path",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Remove",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/service/list": {
+      "get": {
+        "operationId": "list_services_service_list_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Services",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/service/start": {
+      "post": {
+        "operationId": "start_service_service_start_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Body",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Start Service",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/service/stop": {
+      "post": {
+        "operationId": "stop_service_service_stop_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": true,
+                "title": "Body",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Stop Service",
+        "tags": [
+          "system"
+        ]
+      }
+    },
+    "/term/assistant/status": {
+      "get": {
+        "operationId": "status_term_assistant_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "assistant"
+        ]
+      }
+    },
+    "/term/queue": {
+      "get": {
+        "operationId": "status_term_queue_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Status",
+        "tags": [
+          "queue"
+        ]
+      }
+    },
+    "/term/runtime/directories": {
+      "get": {
+        "operationId": "runtime_directories_term_runtime_directories_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Runtime Directories",
+        "tags": [
+          "runtime"
+        ]
+      },
+      "post": {
+        "operationId": "runtime_create_directory_term_runtime_directories_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DirectoryCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Create Directory",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/events": {
+      "get": {
+        "operationId": "runtime_events_term_runtime_events_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Runtime Events",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/health": {
+      "get": {
+        "operationId": "runtime_health_term_runtime_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Runtime Health",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/interrupt": {
+      "post": {
+        "operationId": "runtime_interrupt_term_runtime_interrupt_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Interrupt",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/keys": {
+      "post": {
+        "operationId": "runtime_keys_term_runtime_keys_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeysRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Keys",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/panes": {
+      "post": {
+        "operationId": "runtime_create_pane_term_runtime_panes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaneCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Create Pane",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/panes/{pane_id}": {
+      "delete": {
+        "operationId": "runtime_close_pane_term_runtime_panes__pane_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pane_id",
+            "required": true,
+            "schema": {
+              "title": "Pane Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Close Pane",
+        "tags": [
+          "runtime"
+        ]
+      },
+      "get": {
+        "operationId": "runtime_pane_term_runtime_panes__pane_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pane_id",
+            "required": true,
+            "schema": {
+              "title": "Pane Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "source",
+            "required": false,
+            "schema": {
+              "default": "recent",
+              "title": "Source",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "lines",
+            "required": false,
+            "schema": {
+              "default": 120,
+              "maximum": 1000,
+              "minimum": 1,
+              "title": "Lines",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Pane",
+        "tags": [
+          "runtime"
+        ]
+      },
+      "patch": {
+        "operationId": "runtime_rename_pane_term_runtime_panes__pane_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pane_id",
+            "required": true,
+            "schema": {
+              "title": "Pane Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaneRenameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Rename Pane",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/panes/{pane_id}/attachments": {
+      "post": {
+        "operationId": "upload_attachment_term_runtime_panes__pane_id__attachments_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pane_id",
+            "required": true,
+            "schema": {
+              "title": "Pane Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_attachment_term_runtime_panes__pane_id__attachments_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upload Attachment",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/term/runtime/panes/{pane_id}/commands": {
+      "get": {
+        "operationId": "commands_term_runtime_panes__pane_id__commands_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pane_id",
+            "required": true,
+            "schema": {
+              "title": "Pane Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Commands",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/term/runtime/panes/{pane_id}/hud": {
+      "get": {
+        "operationId": "hud_term_runtime_panes__pane_id__hud_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pane_id",
+            "required": true,
+            "schema": {
+              "title": "Pane Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Hud",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/term/runtime/panes/{pane_id}/suggest-name": {
+      "post": {
+        "operationId": "runtime_suggest_pane_name_term_runtime_panes__pane_id__suggest_name_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pane_id",
+            "required": true,
+            "schema": {
+              "title": "Pane Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PaneNameSuggestionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Suggest Pane Name",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/panes/{pane_id}/transcript": {
+      "get": {
+        "operationId": "transcript_term_runtime_panes__pane_id__transcript_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "pane_id",
+            "required": true,
+            "schema": {
+              "title": "Pane Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Cursor"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 120,
+              "maximum": 300,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Transcript",
+        "tags": [
+          "agents"
+        ]
+      }
+    },
+    "/term/runtime/scroll": {
+      "post": {
+        "operationId": "runtime_scroll_term_runtime_scroll_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScrollRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Scroll",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/target": {
+      "get": {
+        "operationId": "runtime_target_term_runtime_target_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Runtime Target",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/select": {
+      "post": {
+        "operationId": "runtime_select_term_runtime_select_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TargetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Select",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/send": {
+      "post": {
+        "operationId": "runtime_send_term_runtime_send_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Send",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/snapshot": {
+      "get": {
+        "operationId": "runtime_snapshot_term_runtime_snapshot_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Runtime Snapshot",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/term/runtime/terminal/status": {
+      "get": {
+        "operationId": "terminal_bridge_status_term_runtime_terminal_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Terminal Bridge Status",
+        "tags": [
+          "runtime-terminal"
+        ]
+      }
+    },
+    "/term/runtime/workspaces": {
+      "delete": {
+        "operationId": "runtime_close_workspace_term_runtime_workspaces_delete",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkspaceCloseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Close Workspace",
+        "tags": [
+          "runtime"
+        ]
+      },
+      "patch": {
+        "operationId": "runtime_rename_workspace_term_runtime_workspaces_patch",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkspaceRenameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Rename Workspace",
+        "tags": [
+          "runtime"
+        ]
+      },
+      "post": {
+        "operationId": "runtime_workspace_term_runtime_workspaces_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorkspaceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Runtime Workspace",
+        "tags": [
+          "runtime"
+        ]
+      }
+    },
+    "/upload": {
+      "post": {
+        "operationId": "upload_upload_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_upload_upload_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Upload",
+        "tags": [
+          "files"
+        ]
+      }
+    },
+    "/usage/{tool}": {
+      "get": {
+        "operationId": "usage_usage__tool__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "tool",
+            "required": true,
+            "schema": {
+              "title": "Tool",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Usage",
+        "tags": [
+          "usage"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "protocol_version": 2,
+  "backend": "claude",
+  "pane_id": "%7",
+  "session_id": "sess-miss",
+  "state": {"status": "reconnecting"},
+  "hud": {
+    "runtime": {
+      "model": {"id": null, "label": null, "source": null, "available": false},
+      "context": {"used_tokens": null, "limit_tokens": null, "percent": null, "output_tokens": null, "source": null, "available": false},
+      "usage": {
+        "available": false,
+        "five_hour": {"used_percent": null, "window_minutes": 300, "resets_at": null, "available": false},
+        "week": {"used_percent": null, "window_minutes": 10080, "resets_at": null, "available": false}
+      }
+    }
+  },
+  "page": {"kind": "snapshot", "has_more_before": false, "before_cursor": null, "after_cursor": null, "reset_required": false},
+  "messages": []
+}

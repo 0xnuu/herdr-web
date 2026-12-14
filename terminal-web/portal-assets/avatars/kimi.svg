@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Kimi">
+  <rect width="24" height="24" rx="6" fill="#10243a"/>
+  <rect x="3.5" y="5.25" width="17" height="12.5" rx="2.2" fill="none" stroke="#8dd9ff" stroke-width="1.7"/>
+  <rect x="9.2" y="9" width="1.5" height="2.7" rx=".5" fill="#f4fbff"/>
+  <rect x="15.3" y="9" width="1.5" height="2.7" rx=".5" fill="#f4fbff"/>
+</svg>

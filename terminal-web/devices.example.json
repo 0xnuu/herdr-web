@@ -1,0 +1,13 @@
+{
+  "devices": [
+    {
+      "id": "workstation",
+      "name": "Dev Workstation",
+      "desc": "Primary host",
+      "lan": "http://127.0.0.1:3000",
+      "wan": "https://remote.example.com",
+      "hosts": ["127.0.0.1", "localhost", "remote.example.com"],
+      "portal_apps": "mini"
+    }
+  ]
+}

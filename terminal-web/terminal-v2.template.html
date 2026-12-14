@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Herdr Terminal</title>
+  <link rel="stylesheet" href="/vendor/xterm/xterm.min.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #1e1e2e;
+      --panel: #181825;
+      --line: #313244;
+      --text: #cdd6f4;
+      --muted: #a6adc8;
+      --accent: #a6e3a1;
+      --danger: #f38ba8;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--text); }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif; }
+    .shell { display: grid; grid-template-rows: 48px minmax(0, 1fr) 58px; height: 100dvh; }
+    .bar, .controls {
+      display: flex; align-items: center; gap: 10px; padding: 0 14px;
+      background: var(--panel); border-color: var(--line);
+    }
+    .bar { border-bottom: 1px solid var(--line); }
+    .controls { justify-content: center; border-top: 1px solid var(--line); padding-bottom: var(--safe-bottom); }
+    .identity { min-width: 0; flex: 1; }
+    .eyebrow { color: var(--muted); font: 700 10px/1.2 Menlo, Monaco, "Courier New", monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .pane { overflow: hidden; margin-top: 2px; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+    .status { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .dot { width: 7px; height: 7px; border-radius: 99px; background: #6c7086; }
+    .status[data-state="ready"] .dot { background: var(--accent); }
+    .status[data-state="error"] { color: var(--danger); }
+    .status[data-state="error"] .dot { background: var(--danger); }
+    #terminal { min-height: 0; padding: 8px 10px 4px; }
+    #terminal .xterm { height: 100%; }
+    button {
+      min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px;
+      background: #313244; color: var(--text); font: 650 12px/1 inherit;
+      cursor: pointer; touch-action: manipulation;
+    }
+    button:active { transform: scale(.98); }
+    button:focus-visible { outline: 2px solid #89b4fa; outline-offset: 2px; }
+    button:disabled { cursor: not-allowed; opacity: .38; }
+    button.primary { border-color: #6c7086; color: var(--accent); }
+    button.danger { border-color: #6c7086; color: var(--danger); }
+    .notice {
+      position: fixed; inset: 58px 18px auto; z-index: 4; display: none; padding: 12px 14px;
+      border: 1px solid #f38ba8; border-radius: 8px; background: #30202b;
+      color: #f5c2e7; font-size: 13px; line-height: 1.45;
+    }
+    .notice.show { display: block; }
+    @media (hover: hover) {
+      button:not(:disabled):hover { border-color: #a6e3a1; background: #45475a; }
+    }
+    @media (max-width: 560px) {
+      .shell { grid-template-rows: 52px minmax(0, 1fr) 64px; }
+      .bar { padding: 0 10px; }
+      .controls { gap: 7px; padding-inline: 8px; }
+      button { flex: 1; min-width: 0; padding-inline: 8px; }
+      .status span:last-child { max-width: 88px; overflow: hidden; text-overflow: ellipsis; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="bar">
+      <div class="identity">
+        <div class="eyebrow">Herdr · production</div>
+        <div class="pane" id="pane-label">等待 Herdr Agent</div>
+      </div>
+      <div class="status" id="status" data-state="connecting" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span><span id="status-text">正在连接</span>
+      </div>
+    </header>
+    <section id="terminal" aria-label="Herdr Agent 原始终端"></section>
+    <footer class="controls">
+      <button id="scroll-up" type="button" aria-label="向上滚动终端">向上滚动</button>
+      <button id="scroll-down" type="button" aria-label="向下滚动终端">向下滚动</button>
+      <button id="copy-sel" class="copy" type="button" title="复制选中内容到本机剪贴板（无选中则复制可见区域）">复制</button>
+      <button id="reconnect" class="primary" type="button">重新连接</button>
+      <button id="takeover" class="danger" type="button">接管控制</button>
+    </footer>
+  </main>
+  <div class="notice" id="notice" role="alert"></div>
+  <script src="/vendor/xterm/xterm.min.js"></script>
+  <script src="/vendor/xterm/addon-fit.min.js"></script>
+  <script src="/mini-assets/terminal-paste.js?v=20260721-image-paste2"></script>
+  <script type="module" src="{{TERMINAL_BRIDGE_ENTRY}}"></script>
+</body>
+</html>

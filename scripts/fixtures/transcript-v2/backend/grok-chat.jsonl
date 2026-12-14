@@ -1,0 +1,4 @@
+{"type":"user","content":"Explain the cursor protocol"}
+{"type":"assistant","content":"Use opaque before/after cursors with integrity signatures."}
+{"type":"toolCall","id":"tool-g1","name":"search","arguments":{"query":"protocol v2"}}
+{"type":"toolResult","toolCallId":"tool-g1","content":"ok token=sk-fixture-should-not-leak"}

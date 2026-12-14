@@ -1,0 +1,7 @@
+{"type":"turn_started","ts":"2026-07-11T10:02:00.000Z","turn_number":7,"session_id":"fixture-session","conversation_message_count":3}
+{"type":"phase_changed","ts":"2026-07-11T10:02:01.000Z","phase":"calling_model"}
+{"type":"turn_ended","ts":"2026-07-11T10:02:10.000Z","outcome":"completed"}
+{"type":"turn_started","ts":"2026-07-11T10:03:00.000Z","turn_number":7,"session_id":"fixture-session","conversation_message_count":5}
+{"type":"turn_ended","ts":"2026-07-11T10:03:10.000Z","outcome":"completed"}
+{"type":"turn_started","ts":"2026-07-11T10:04:00.000Z","turn_number":8,"session_id":"fixture-session","conversation_message_count":7}
+{"type":"turn_ended","ts":"2026-07-11T10:04:10.000Z","outcome":"completed"}

@@ -1,0 +1,20 @@
+{
+  "protocol_version": 2,
+  "backend": "grok",
+  "pane_id": "%9",
+  "session_id": "sess-err",
+  "state": {"status": "error", "error": "provider timeout"},
+  "hud": {
+    "runtime": {
+      "model": {"id": "grok-4", "label": "grok-4", "source": "signals", "available": true},
+      "context": {"used_tokens": 9000, "limit_tokens": 128000, "percent": 7.0, "output_tokens": 12, "source": "signals", "available": true},
+      "usage": {
+        "available": true,
+        "five_hour": {"used_percent": 0, "window_minutes": 300, "resets_at": null, "available": true},
+        "week": {"used_percent": 88.2, "window_minutes": 10080, "resets_at": null, "available": true}
+      }
+    }
+  },
+  "page": {"kind": "snapshot", "has_more_before": false, "before_cursor": null, "after_cursor": null, "reset_required": false},
+  "messages": []
+}

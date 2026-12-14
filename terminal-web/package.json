@@ -1,0 +1,20 @@
+{
+  "name": "remote-code-mini-ui",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "audit": "node ../scripts/audit_innerhtml.mjs"
+  },
+  "dependencies": {
+    "dompurify": "3.4.17"
+  },
+  "devDependencies": {
+    "acorn": "8.17.0",
+    "acorn-walk": "8.3.5",
+    "esbuild": "0.28.1",
+    "jsdom": "29.1.1"
+  }
+}

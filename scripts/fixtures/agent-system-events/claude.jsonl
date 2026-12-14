@@ -1,0 +1,8 @@
+{"type":"system","subtype":"init","timestamp":"2026-07-11T10:00:00.000Z","uuid":"claude-hidden-system","content":"HIDDEN_CLAUDE_SYSTEM_PROMPT Authorization: Bearer fixture-secret"}
+{"type":"system","subtype":"turn_duration","timestamp":"2026-07-11T10:00:01.000Z","uuid":"claude-duration","durationMs":1842}
+{"type":"system","subtype":"stop_hook_summary","timestamp":"2026-07-11T10:00:02.000Z","uuid":"claude-hook-ok","hookErrors":[],"preventedContinuation":false}
+{"type":"assistant","timestamp":"2026-07-11T10:00:03.000Z","uuid":"claude-api-error","isApiErrorMessage":true,"error":"authentication_failed","apiErrorStatus":401,"message":{"role":"assistant","content":[{"type":"text","text":"Authentication failed for Authorization: Bearer fixture-secret at /Users/fixture/private/config.json"}]}}
+{"type":"system","subtype":"model_refusal_fallback","timestamp":"2026-07-11T10:00:04.000Z","uuid":"claude-refusal-fallback","content":"Requested model refused; Claude selected a compatible fallback."}
+{"type":"system","subtype":"compact_boundary","timestamp":"2026-07-11T10:00:05.000Z","uuid":"claude-compact","compactMetadata":{"trigger":"auto","preTokens":178420}}
+{"type":"system","subtype":"local_command","timestamp":"2026-07-11T10:00:06.000Z","uuid":"claude-local-command","level":"error","content":"Local command failed with exit code 7. Cookie: session=fixture-secret"}
+{"type":"system","subtype":"stop_hook_summary","timestamp":"2026-07-11T10:00:07.000Z","uuid":"claude-hook-failed","hookErrors":["lint hook exited 2"],"preventedContinuation":true}

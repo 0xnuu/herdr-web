@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect width="16" height="16" fill="#0f1a14"/>
+  <!-- hair -->
+  <rect x="4" y="2" width="8" height="2" fill="#3d2914"/>
+  <rect x="3" y="3" width="10" height="1" fill="#3d2914"/>
+  <!-- face -->
+  <rect x="4" y="4" width="8" height="5" fill="#e8b896"/>
+  <!-- eyes -->
+  <rect x="5" y="5" width="2" height="2" fill="#1a1a1a"/>
+  <rect x="9" y="5" width="2" height="2" fill="#1a1a1a"/>
+  <rect x="5" y="5" width="1" height="1" fill="#fff"/>
+  <rect x="9" y="5" width="1" height="1" fill="#fff"/>
+  <!-- smile -->
+  <rect x="6" y="8" width="4" height="1" fill="#c47a5a"/>
+  <!-- body hoodie green -->
+  <rect x="3" y="9" width="10" height="5" fill="#1f6e4a"/>
+  <rect x="5" y="9" width="6" height="1" fill="#e8b896"/>
+  <!-- arms -->
+  <rect x="2" y="10" width="1" height="3" fill="#e8b896"/>
+  <rect x="13" y="10" width="1" height="3" fill="#e8b896"/>
+  <!-- logo pixel -->
+  <rect x="7" y="11" width="2" height="2" fill="#7dcea0"/>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "protocol_version": 2,
+  "backend": "codex",
+  "pane_id": "%used",
+  "session_id": "sess-used-only",
+  "state": {"status": "streaming"},
+  "hud": {
+    "runtime": {
+      "model": {"id": "gpt-signals", "label": "gpt-signals", "source": "signals", "available": true},
+      "context": {
+        "used_tokens": 4200,
+        "limit_tokens": null,
+        "percent": null,
+        "output_tokens": null,
+        "source": "signals",
+        "available": true
+      },
+      "usage": {"available": false}
+    }
+  },
+  "page": {"kind": "snapshot", "has_more_before": false, "before_cursor": null, "after_cursor": null, "reset_required": false},
+  "messages": []
+}

@@ -1,0 +1,6 @@
+{
+  "primaryModelId": "grok-build",
+  "contextTokensUsed": 0,
+  "contextWindowTokens": 512000,
+  "contextWindowUsage": 0
+}

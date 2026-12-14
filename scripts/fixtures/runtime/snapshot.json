@@ -1,0 +1,12 @@
+{
+  "runtime": "fake",
+  "runtime_session": "contract",
+  "revision": 1,
+  "panes": [
+    {
+      "id": "fake:contract:p1",
+      "status": "idle",
+      "backend": "codex"
+    }
+  ]
+}

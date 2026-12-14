@@ -1,0 +1,9 @@
+{"timestamp":"2026-07-11T10:00:00.000Z","type":"session_meta","payload":{"id":"019f-root-session-aaaa-bbbb-cccccccccccc","timestamp":"2026-07-11T10:00:00.000Z","cwd":"/Users/dev/workspace/repos/demo","originator":"codex_cli_rs","cli_version":"0.128.0","source":"cli","model_provider":"openai"}}
+{"timestamp":"2026-07-11T10:00:01.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"fix the flaky test"}]}}
+{"timestamp":"2026-07-11T10:00:02.000Z","type":"event_msg","payload":{"type":"task_started","turn_id":"turn-root-1"}}
+{"timestamp":"2026-07-11T10:00:03.000Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{\"command\":\"pytest -q\"}","call_id":"call_root_1"}}
+{"timestamp":"2026-07-11T10:00:04.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call_root_1","output":"1 failed, api_key=fixture-secret-should-not-leak"}}
+{"timestamp":"2026-07-11T10:00:05.000Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Found one flaky assertion in test_auth.py"}]}}
+{"timestamp":"2026-07-11T10:00:06.000Z","type":"event_msg","payload":{"type":"token_count","turn_id":"turn-root-1","info":{"model":"gpt-5.2-codex","input_tokens":1200,"cached_input_tokens":400,"output_tokens":80},"rate_limits":{"primary":{"used_percent":12.5,"window_minutes":300,"resets_at":"2026-07-11T15:00:00Z"},"secondary":{"used_percent":3.0,"window_minutes":10080,"resets_at":"2026-07-18T10:00:00Z"}}}}
+{"timestamp":"2026-07-11T10:00:07.000Z","type":"event_msg","payload":{"type":"error","turn_id":"turn-root-1","message":"stream disconnected before completion; Authorization: Bearer fixture-secret","codex_error_info":"server_overloaded"}}
+{"timestamp":"2026-07-11T10:00:08.000Z","type":"event_msg","payload":{"type":"task_complete","turn_id":"turn-root-1"}}

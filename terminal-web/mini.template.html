@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN" data-runtime="herdr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#090c0a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Mini</title>
+  <link rel="stylesheet" href="/vendor/xterm/xterm.min.css">
+  <link rel="stylesheet" href="/mini.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="app-shell">
+    <header class="app-topbar" aria-label="Remote Code 顶栏">
+      <a class="brand-compact" href="/portal" aria-label="返回 Portal">
+        <span class="brand-mark" aria-hidden="true">RC</span>
+        <span class="brand-text">Mini</span>
+      </a>
+      <nav class="desktop-tabs" aria-label="工作台区域" role="tablist">
+        <button class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="agent-panel" data-panel="agent">
+          <span class="tab-mark" aria-hidden="true">AI</span><span class="tab-label">Agent</span>
+        </button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="files-panel" data-panel="files">
+          <span class="tab-mark" aria-hidden="true">DIR</span><span class="tab-label">Files</span>
+        </button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="terminal-panel" data-panel="terminal">
+          <span class="tab-mark" aria-hidden="true">&gt;_</span><span class="tab-label">Terminal</span>
+        </button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="system-panel" data-panel="system">
+          <span class="tab-mark" aria-hidden="true">SYS</span><span class="tab-label">System</span>
+        </button>
+      </nav>
+      <div class="topbar-meta">
+        <span class="status-dot" id="connection-dot" aria-hidden="true"></span>
+        <span id="connection-label">连接中</span>
+        <span class="meta-age" id="connection-age">等待快照</span>
+      </div>
+    </header>
+
+    <main class="main" id="main-content">
+      <section class="panel is-active agent-panel" id="agent-panel" role="tabpanel" aria-label="Agent 工作区">
+        <aside class="workspace-rail" id="agent-catalog" aria-label="工作区与 Agent 目录">
+          <div class="rail-heading">
+            <div>
+              <strong>目录</strong>
+              <span id="workspace-count">0 workspace · 0 Agent</span>
+            </div>
+            <div class="rail-actions">
+              <button class="button button-secondary button-compact" id="new-workspace" type="button">+W</button>
+              <button class="button button-primary button-compact" id="new-agent" type="button">+Agent</button>
+              <button class="icon-button" id="refresh-runtime" type="button" aria-label="刷新快照" title="刷新">↻</button>
+            </div>
+          </div>
+          <div class="runtime-error" id="runtime-error" role="alert" hidden></div>
+          <div class="workspace-list" id="workspace-list" aria-live="polite"></div>
+        </aside>
+
+        <section class="conversation" id="agent-detail" aria-label="Agent 对话">
+          <header class="conversation-header">
+            <button class="icon-button agent-back" id="agent-back" type="button" aria-label="返回 Agent 目录">←</button>
+            <div class="agent-identity">
+              <span class="agent-state-dot" id="agent-state-dot" aria-hidden="true"></span>
+              <div>
+                <strong id="agent-title">选择一个 Agent</strong>
+                <span id="agent-meta">从左侧目录选择，或创建新的</span>
+              </div>
+            </div>
+            <div class="conversation-actions">
+              <button class="icon-button" id="rename-agent" type="button" aria-label="重命名当前 Agent" title="重命名" disabled>✎</button>
+              <button class="icon-button" id="suggest-agent-name" type="button" aria-label="AI 命名当前 Agent" title="AI 命名" disabled>AI</button>
+              <button class="icon-button" id="open-terminal" type="button" aria-label="在 Terminal 打开当前 Agent" title="Terminal" disabled>&gt;_</button>
+              <button class="icon-button danger" id="close-agent" type="button" aria-label="关闭当前 Agent" title="关闭 Agent" disabled>×</button>
+            </div>
+          </header>
+
+          <div class="transcript" id="transcript" role="log" aria-label="Agent 对话历史" tabindex="0">
+            <div class="empty-state" id="conversation-empty">
+              <span class="empty-mark" aria-hidden="true">AI</span>
+              <strong>还没有选中 Agent</strong>
+              <p>从目录选择 Herdr Agent，或创建一个新的。</p>
+              <button class="button button-primary" id="empty-new-agent" type="button">创建 Agent</button>
+            </div>
+          </div>
+
+          <form class="composer" id="composer">
+            <div class="attachment-list" id="attachment-list" aria-live="polite"></div>
+            <label class="sr-only" for="prompt">发送给当前 Agent</label>
+            <textarea id="prompt" rows="1" maxlength="65536" placeholder="发送消息，Enter 提交，Shift+Enter 换行" disabled></textarea>
+            <div class="composer-footer">
+              <div class="composer-tools">
+                <label class="icon-button attachment-button" aria-label="添加附件" title="添加附件">
+                  <input id="attachment-input" type="file" multiple hidden disabled>
+                  +
+                </label>
+                <span id="composer-hint">请选择 Agent</span>
+              </div>
+              <div class="composer-submit">
+                <button class="button button-danger" id="interrupt-agent" type="button" hidden>停止</button>
+                <button class="button button-primary" id="send-prompt" type="submit" disabled>发送</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <section class="panel files-panel" id="files-panel" role="tabpanel" aria-label="文件浏览" hidden>
+        <div class="files-toolbar">
+          <div>
+            <span class="eyebrow">FILE_ROOT</span>
+            <strong id="file-path">/</strong>
+          </div>
+          <div class="top-actions">
+            <button class="button button-secondary" id="file-up" type="button">返回上级</button>
+            <button class="button button-secondary" id="file-refresh" type="button">刷新</button>
+          </div>
+        </div>
+        <div class="files-layout">
+          <div class="file-list" id="file-list" aria-live="polite"></div>
+          <article class="file-preview" id="file-preview">
+            <div class="empty-state"><strong>选择文件预览</strong><p>文件读取受 FILE_ROOT 与 Portal 认证保护。</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel terminal-panel" id="terminal-panel" role="tabpanel" aria-label="终端" hidden>
+        <header class="terminal-toolbar">
+          <div class="terminal-target">
+            <span class="eyebrow">TERMINAL</span>
+            <strong id="terminal-target-label">系统终端</strong>
+            <span id="terminal-status-text" class="terminal-status">未连接</span>
+          </div>
+          <div class="top-actions">
+            <button class="button button-primary button-h" id="terminal-h" type="button" title="在系统终端与当前 Agent 之间切换" aria-label="H 切换系统终端与当前 Agent">H</button>
+            <button class="button button-secondary" id="terminal-takeover" type="button" disabled>接管</button>
+            <button class="button button-secondary" id="terminal-reconnect" type="button">重连</button>
+            <button class="button button-secondary" id="terminal-popout" type="button" title="新标签打开">↗</button>
+          </div>
+        </header>
+        <div class="terminal-notice" id="terminal-notice" role="status" hidden></div>
+        <div class="terminal-host" id="terminal-host" aria-label="Herdr 终端画面"></div>
+      </section>
+
+      <section class="panel system-panel" id="system-panel" role="tabpanel" aria-label="系统状态" hidden>
+        <div class="system-grid">
+          <article class="system-card system-card-primary">
+            <span class="eyebrow">RUNTIME</span>
+            <strong id="system-runtime-state">检查中</strong>
+            <p id="system-runtime-message">正在连接 Herdr production Runtime。</p>
+          </article>
+          <article class="system-card">
+            <span class="eyebrow">RUNTIME SCOPE</span>
+            <strong id="system-scope">Herdr production</strong>
+            <p>网页只连接生产 Herdr Runtime。</p>
+          </article>
+          <article class="system-card">
+            <span class="eyebrow">TERMINAL BRIDGE</span>
+            <strong id="system-bridge">待检查</strong>
+            <p>单 writer，多 observer，takeover 必须显式确认。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-nav" aria-label="移动端工作台区域">
+    <button class="is-active" type="button" data-panel="agent" aria-label="Agent"><span>AI</span>Agent</button>
+    <button type="button" data-panel="files" aria-label="文件"><span>DIR</span>Files</button>
+    <button type="button" data-panel="terminal" aria-label="终端"><span>&gt;_</span>Term</button>
+    <button type="button" data-panel="system" aria-label="系统"><span>SYS</span>System</button>
+  </nav>
+
+  <dialog class="create-dialog" id="create-dialog" aria-labelledby="create-title">
+    <form method="dialog" id="create-form">
+      <header>
+        <div><span class="eyebrow">CREATE</span><h2 id="create-title">创建 Agent</h2></div>
+        <button class="icon-button" value="cancel" aria-label="关闭创建面板">×</button>
+      </header>
+      <label>工作目录<input id="create-cwd" name="cwd" type="text" required placeholder="/path/to/workspace/project" autocomplete="off"></label>
+      <label>显示名称<input id="create-label" name="label" type="text" maxlength="80" required placeholder="例如 runtime-refactor" autocomplete="off"></label>
+      <label id="create-backend-row">Agent<select id="create-backend" name="backend"><option value="codex">Codex</option><option value="claude">Claude</option><option value="grok">Grok</option></select></label>
+      <div class="dialog-status" id="create-status" role="status" aria-live="polite"></div>
+      <footer><button class="button button-secondary" value="cancel">取消</button><button class="button button-primary" id="create-submit" value="default">创建</button></footer>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/vendor/xterm/xterm.min.js"></script>
+  <script src="/vendor/xterm/addon-fit.min.js"></script>
+  <script type="module" src="{{MINI_ENTRY}}"></script>
+</body>
+</html>

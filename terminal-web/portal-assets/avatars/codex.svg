@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- OpenAI mark (pixel blossom) on black — Codex / OpenAI brand -->
+  <rect width="32" height="32" rx="6" fill="#0D0D0D"/>
+  <!-- N petal -->
+  <rect x="14" y="2" width="4" height="8" fill="#FFFFFF"/>
+  <!-- S petal -->
+  <rect x="14" y="22" width="4" height="8" fill="#FFFFFF"/>
+  <!-- W petal -->
+  <rect x="2" y="14" width="8" height="4" fill="#FFFFFF"/>
+  <!-- E petal -->
+  <rect x="22" y="14" width="8" height="4" fill="#FFFFFF"/>
+  <!-- NW diagonal -->
+  <rect x="6" y="6" width="3" height="3" fill="#F5F5F5"/>
+  <rect x="8" y="8" width="3" height="3" fill="#FFFFFF"/>
+  <rect x="10" y="10" width="3" height="3" fill="#F5F5F5"/>
+  <!-- NE diagonal -->
+  <rect x="23" y="6" width="3" height="3" fill="#F5F5F5"/>
+  <rect x="21" y="8" width="3" height="3" fill="#FFFFFF"/>
+  <rect x="19" y="10" width="3" height="3" fill="#F5F5F5"/>
+  <!-- SW diagonal -->
+  <rect x="6" y="23" width="3" height="3" fill="#F5F5F5"/>
+  <rect x="8" y="21" width="3" height="3" fill="#FFFFFF"/>
+  <rect x="10" y="19" width="3" height="3" fill="#F5F5F5"/>
+  <!-- SE diagonal -->
+  <rect x="23" y="23" width="3" height="3" fill="#F5F5F5"/>
+  <rect x="21" y="21" width="3" height="3" fill="#FFFFFF"/>
+  <rect x="19" y="19" width="3" height="3" fill="#F5F5F5"/>
+  <!-- center ring (hollow like OpenAI logo) -->
+  <rect x="12" y="12" width="8" height="8" fill="#FFFFFF"/>
+  <rect x="14" y="14" width="4" height="4" fill="#0D0D0D"/>
+</svg>

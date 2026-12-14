@@ -1,0 +1,8 @@
+[31mstream disconnected before completion: Transport error: error decoding response body; Authorization: Bearer fixture-secret[0m
+Reconnecting... 2/5
+Falling back from WebSockets to HTTPS transport...
+Conversation interrupted - tell the model what to do differently. Something went wrong? Hit `/feedback` to report the issue.
+Heads up, you have less than 25% of your 5h limit left. Run /status for a breakdown.
+› stream disconnected before completion: this is a quoted user prompt and must not be captured
+• Working (12s · esc to interrupt)
+gpt-5.6-sol ultra · ~/study/repos/remote_code · Main

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://remote-code.local/schemas/herdr-terminal-bridge-v1.schema.json",
+  "title": "Remote Code Herdr terminal bridge protocol v1",
+  "description": "Authenticated WebSocket messages exchanged by /term/runtime/terminal/{pane_id}. Binary terminal payloads are standard base64 strings.",
+  "oneOf": [
+    { "$ref": "#/$defs/clientMessage" },
+    { "$ref": "#/$defs/serverMessage" }
+  ],
+  "$defs": {
+    "base64": {
+      "type": "string",
+      "contentEncoding": "base64"
+    },
+    "clientMessage": {
+      "oneOf": [
+        { "$ref": "#/$defs/inputText" },
+        { "$ref": "#/$defs/inputBytes" },
+        { "$ref": "#/$defs/resize" },
+        { "$ref": "#/$defs/scroll" },
+        { "$ref": "#/$defs/release" }
+      ]
+    },
+    "serverMessage": {
+      "oneOf": [
+        { "$ref": "#/$defs/ready" },
+        { "$ref": "#/$defs/frame" },
+        { "$ref": "#/$defs/closed" },
+        { "$ref": "#/$defs/error" }
+      ]
+    },
+    "inputText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "text"],
+      "properties": {
+        "type": { "const": "terminal.input" },
+        "text": { "type": "string" }
+      }
+    },
+    "inputBytes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "bytes"],
+      "properties": {
+        "type": { "const": "terminal.input" },
+        "bytes": { "$ref": "#/$defs/base64" }
+      }
+    },
+    "resize": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "cols", "rows"],
+      "properties": {
+        "type": { "const": "terminal.resize" },
+        "cols": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "rows": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "cell_width_px": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "cell_height_px": { "type": "integer", "minimum": 0, "maximum": 1000 }
+      }
+    },
+    "scroll": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "direction", "lines"],
+      "properties": {
+        "type": { "const": "terminal.scroll" },
+        "direction": { "enum": ["up", "down"] },
+        "lines": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "source": { "enum": ["wheel", "page_key"] }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "const": "terminal.release" }
+      }
+    },
+    "ready": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "mode", "pane_id", "takeover"],
+      "properties": {
+        "type": { "const": "terminal.ready" },
+        "mode": { "enum": ["control", "observe"] },
+        "pane_id": {
+          "type": "string",
+          "pattern": "^herdr:remote-code:.+$",
+          "maxLength": 256
+        },
+        "takeover": { "type": "boolean" }
+      }
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "seq", "encoding", "width", "height", "full", "bytes"],
+      "properties": {
+        "type": { "const": "terminal.frame" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "encoding": { "const": "ansi" },
+        "width": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "height": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "full": { "type": "boolean" },
+        "bytes": { "$ref": "#/$defs/base64" }
+      }
+    },
+    "closed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "reason"],
+      "properties": {
+        "type": { "const": "terminal.closed" },
+        "reason": { "type": "string", "maxLength": 1024 }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "code", "message"],
+      "properties": {
+        "type": { "const": "terminal.error" },
+        "code": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "message": { "type": "string", "maxLength": 1024 }
+      }
+    }
+  }
+}

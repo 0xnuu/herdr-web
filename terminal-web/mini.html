@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="zh" data-agent-ui="v2">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#141714">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2308130f%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2254%22%20height%3D%2254%22%20rx%3D%2212%22%20fill%3D%22%2310241d%22%20stroke%3D%22%234ade80%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M17%2042V22l10%2011%2010-11v20%22%20fill%3D%22none%22%20stroke%3D%22%23b7f7ca%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Crect%20x%3D%2243%22%20y%3D%2239%22%20width%3D%2211%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%2338bdf8%22%2F%3E%3C%2Fsvg%3E">
+<title>Mini</title>
+<script src="/mini-viewport.js?v=20260903-pagescale-v12"></script>
+<script src="/vendor/dompurify/purify.min.js"></script>
+<link rel="stylesheet" href="/vendor/xterm/xterm.min.css">
+<link rel="stylesheet" href="/mini.css?v=20260814-android-footer1">
+</head>
+<body class="tab-claude">
+<!-- viewport-shell: real VisualViewport + safe-area (unscaled). scale-root: pageScale transform. -->
+<div id="viewport-shell" class="viewport-shell">
+<div id="scale-root" class="scale-root">
+
+<!-- Remote Code App Header：手机使用；桌面继续复用下方原生 tablist。 -->
+<header class="app-header" id="app-header" aria-label="Remote Code 顶部栏">
+  <button class="app-header-icon" id="app-nav-toggle" type="button" aria-label="打开导航" aria-controls="app-nav-drawer" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <button class="app-header-identity" id="app-agent-switch" type="button" data-agent-proxy="cl-tmux-switch" aria-label="选择 tmux window 或 pane">
+    <span class="app-header-title" id="app-header-title">未连接</span>
+    <span class="app-header-subtitle">
+      <span class="app-agent-mark" id="app-header-agent-mark" aria-hidden="true"></span>
+      <span id="app-header-agent">Agent</span>
+      <span id="app-header-model"></span>
+      <span class="app-header-state" id="app-header-state" role="status" aria-live="polite">连接中</span>
+    </span>
+  </button>
+  <div class="app-header-actions">
+    <button class="app-header-icon app-header-stop" id="app-header-stop" type="button" data-agent-proxy="cl-interrupt" aria-label="停止输出" title="停止输出" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+    </button>
+    <button class="app-header-icon" id="app-header-refresh" type="button" data-agent-proxy="cl-refresh" aria-label="刷新当前页面" title="刷新">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5M4 18v-5h5M18.5 9A7 7 0 0 0 6.2 6.2L4 9m16 6-2.2 2.8A7 7 0 0 1 5.5 15"/></svg>
+    </button>
+  </div>
+</header>
+
+<button class="app-nav-scrim" id="app-nav-scrim" type="button" aria-label="关闭导航" aria-hidden="true" tabindex="-1"></button>
+<nav class="app-nav-drawer" id="app-nav-drawer" aria-label="Remote Code 导航" aria-hidden="false">
+  <div class="app-nav-head">
+    <div>
+      <strong>Remote Code</strong>
+      <span>远程 Agent 工作台</span>
+    </div>
+    <button class="app-nav-close" id="app-nav-close" type="button" aria-label="关闭导航">×</button>
+  </div>
+
+  <!-- 原 .tab[data-tab] 节点保留原位与生命周期，手机仅通过 CSS 改为纵向导航。 -->
+  <div class="tabs" role="tablist" aria-label="Mini 页面导航">
+    <div class="tab" role="tab" data-tab="files"><span class="tab-mark">DIR</span><span class="tab-label">Files</span></div>
+    <div class="tab" role="tab" data-tab="term"><span class="tab-mark">&gt;_</span><span class="tab-label">Terminal</span></div>
+    <div class="tab active" role="tab" data-tab="claude"><span class="tab-mark">◉</span><span class="tab-label">Agent</span></div>
+    <div class="tab" role="tab" data-tab="command" hidden aria-hidden="true"><span class="tab-mark">⌘</span><span class="tab-label">Command</span></div>
+    <div class="tab" role="tab" data-tab="more"><span class="tab-mark">+</span><span class="tab-label">其他</span></div>
+    <div class="tab" role="tab" data-tab="settings"><span class="tab-label">Settings</span></div>
+  </div>
+  <div class="app-nav-section" id="app-host-switch" aria-label="主机" hidden></div>
+
+  <div class="app-nav-extras app-nav-agent-ops">
+    <div class="app-nav-context">
+      <span>当前目录</span>
+      <code id="app-nav-cwd">—</code>
+    </div>
+    <div class="app-nav-section" aria-label="会话快捷操作">
+      <button type="button" data-agent-proxy="cl-tmux-switch"><span>切换 tmux / pane</span><kbd>↵</kbd></button>
+      <button type="button" data-agent-proxy="cl-open-terminal"><span>在原始终端打开</span><kbd>&gt;_</kbd></button>
+      <button type="button" data-agent-proxy="cl-tools-toggle"><span>显示 / 隐藏工具调用</span><kbd>Tools</kbd></button>
+    </div>
+    <details class="app-nav-advanced">
+      <summary>会话管理</summary>
+      <div class="app-nav-section">
+        <button type="button" data-agent-proxy="cl-rename-tmux"><span>重命名当前 window</span></button>
+        <button type="button" data-agent-proxy="cl-restart-codex" data-confirm-label="再次点击确认重开"><span>重开 Agent CLI</span></button>
+        <button class="danger" type="button" data-agent-proxy="cl-kill-tmux" data-confirm-label="再次点击确认删除"><span>删除当前 window</span></button>
+      </div>
+    </details>
+  </div>
+</nav>
+
+<!-- Files Panel -->
+<div class="panel" id="files-panel">
+  <div class="path-bar" id="path-bar"></div>
+  <div class="file-actions">
+    <button id="btn-back" style="color:var(--text)">← 返回</button>
+    <label
+      class="upload file-upload-trigger"
+      id="btn-upload"
+      for="upload-input"
+      role="button"
+      tabindex="0"
+      aria-controls="upload-input"
+      aria-disabled="false"
+      aria-label="上传文件，支持文档、图片和压缩包"
+      title="支持文档、图片、压缩包和其他普通文件"
+    >+ 上传文件</label>
+    <button class="newfolder" id="btn-mkdir">+ 文件夹</button>
+    <button id="btn-edit" style="color:var(--yellow);border-color:var(--yellow)">编辑</button>
+    <button id="btn-refresh" style="color:var(--sub);border-color:var(--border)">↻</button>
+    <button class="sort-btn" id="btn-sort">时间↓</button>
+  </div>
+  <div class="file-list" id="file-list"></div>
+</div>
+
+<!-- Terminal Panel -->
+<div class="panel" id="term-panel">
+  <div class="hint" id="hint" role="status" aria-live="polite" aria-hidden="true">
+    <button class="hint-link" id="hint-link" type="button">
+      <span id="hint-text">Ctrl — next key sends Ctrl+key</span>
+    </button>
+    <button class="hint-close" id="hint-close" type="button" aria-label="72 小时内不再显示此提示" hidden>×</button>
+  </div>
+  <button id="term-quota-strip" type="button" aria-label="查看当前模型剩余额度" aria-haspopup="dialog">额度 · 点击查看</button>
+  <div id="term-input-feedback" role="status" hidden></div>
+  <div id="terminal"></div>
+  <!-- 长按选字后的操作条（自绘，随选区定位） -->
+  <div id="term-selection-bar" class="term-selection-bar" role="toolbar" aria-label="选区操作" hidden>
+    <button id="term-selection-copy" type="button">复制</button>
+    <button id="term-selection-line" type="button">整行</button>
+    <button id="term-selection-clear" type="button">取消</button>
+  </div>
+  <div class="tb" id="tb"></div>
+</div>
+
+<!-- Claude Panel -->
+<div class="panel active" id="claude-panel">
+  <div class="cl-status">
+    <div class="cl-status-row cl-status-main">
+      <button class="cl-refresh ws-back" id="cl-back-pane" title="返回 Spaces" aria-label="返回 Spaces" style="display:none">←</button>
+      <div class="ws-identity" id="ws-identity" role="button" tabindex="0" aria-label="返回 Spaces">
+        <span class="ws-name" id="ws-name">Workspace</span>
+        <span class="ws-branch" id="ws-branch"></span>
+      </div>
+      <div class="cl-header-usage" id="cl-header-usage" aria-live="polite"></div>
+      <div class="cl-status-actions">
+        <span class="badge" id="cl-backend-badge" style="display:none">--</span>
+        <span class="badge" id="cl-target-badge">--</span>
+        <button class="cl-refresh" id="cl-open-terminal" title="在 Terminal Tab 打开当前 Agent" disabled>原始</button>
+        <button class="cl-tmux-switch" id="cl-tmux-switch" title="选择工作区 / Agent">会话</button>
+        <details class="cl-desktop-agent-menu">
+          <summary aria-label="更多 Agent 操作">更多</summary>
+          <div class="cl-desktop-agent-menu-popover">
+            <div class="cl-status-target" aria-label="当前 Agent 信息">
+              <div class="grow" id="cl-target-line">未连接</div>
+              <div class="cl-status-cwd-inline">
+                <span class="label">cwd</span>
+                <div class="grow" id="cl-cwd">—</div>
+              </div>
+            </div>
+            <button class="ws-mobile-menu-action" type="button" data-ws-agent-proxy="cl-tmux-switch">切换会话</button>
+            <button class="ws-mobile-menu-action" type="button" data-ws-agent-proxy="cl-immersive-toggle">沉浸阅读</button>
+            <button class="cl-restart-codex-subtle" id="cl-restart-codex" title="重开 CLI（Herdr 暂不支持）" disabled>重开 CLI</button>
+            <button class="cl-refresh" id="cl-refresh" title="刷新">刷新</button>
+            <div class="cl-session-bar" id="cl-session-bar" style="display:none">
+              <button class="cl-fs-btn" id="cl-fs-down" title="字体缩小">A-</button>
+              <button class="cl-fs-btn" id="cl-fs-up" title="字体放大">A+</button>
+              <button class="cl-tools-toggle on" id="cl-tools-toggle" title="显示/隐藏工具调用" aria-pressed="true">隐藏工具</button>
+              <span class="cl-poll-tag" id="cl-poll-tag" title="实时轮询">live</span>
+            </div>
+            <button class="cl-rename-tmux-subtle" id="cl-rename-tmux" title="重命名当前 Agent" disabled>重命名</button>
+            <button class="cl-kill-tmux-subtle danger" id="cl-kill-tmux" title="关闭当前 Agent" disabled>关闭 Agent</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+  <div class="ws-tabs" id="ws-tabs" role="tablist" aria-label="当前 Workspace 的 Agent"></div>
+  <!-- Grok-style previous question: under top header (tab chrome + status), not above composer -->
+  <div class="cl-prev-q-bar" id="cl-prev-q-bar" hidden>
+    <button type="button" class="cl-prev-question" id="cl-prev-question" aria-label="跳到上一个问题" title="点击跳到上一个用户问题；连续点可继续向上回看">
+      <span class="cl-prev-q-kicker" aria-hidden="true">↑ 上问</span>
+      <span class="cl-prev-q-text" id="cl-prev-q-text"></span>
+    </button>
+  </div>
+  <div class="cl-session-panel" id="cl-session-panel">
+    <div class="cl-session-panel-content" id="cl-session-panel-content"></div>
+  </div>
+  <div class="cl-msg" id="cl-banner" style="display:none;margin:6px 8px 0"></div>
+  <div class="cl-body" id="cl-body" style="position:relative">
+    <div class="cl-pane-list" id="cl-picker" style="display:none;padding:10px 12px"></div>
+    <div class="cl-create-modal" id="cl-create-modal" aria-hidden="true">
+      <div class="cl-create-content" role="dialog" aria-modal="true" aria-labelledby="cl-create-title">
+        <div class="cl-create-head">
+          <span class="cl-create-title" id="cl-create-title">创建 Herdr Agent</span>
+          <button class="cl-create-x" id="cl-create-close" type="button" aria-label="关闭新建会话">✕</button>
+        </div>
+        <div class="cl-create-body">
+          <div class="cl-create-section-label cl-create-window-only">目标 tmux session</div>
+          <div class="cl-create-target-sessions cl-create-window-only" id="cl-create-target-sessions"></div>
+          <div class="cl-create-help cl-create-window-only">会在所选 tmux session 里新建一个 window。</div>
+          <div class="cl-create-section-label cl-create-project-only">工作位置</div>
+          <div class="cl-create-selected cl-create-project-only" id="cl-create-selected">
+            <span>已选</span>
+            <strong id="cl-create-selected-path">-</strong>
+          </div>
+          <div class="cl-create-section-label cl-create-project-only">浏览目录</div>
+          <div class="cl-create-suggestions cl-create-project-only" id="cl-create-suggestions"></div>
+          <div class="herdr-create-name-row cl-create-project-only" id="herdr-create-name-row">
+            <div class="cl-create-section-label">显示名称</div>
+            <input id="herdr-create-name" type="text" maxlength="80" placeholder="例如 remote-fix" autocomplete="off">
+          </div>
+          <details class="cl-create-advanced cl-create-project-only" id="cl-create-advanced">
+            <summary>高级路径与新建目录</summary>
+            <div class="cl-create-advanced-body">
+              <div class="cl-create-section-label">工作目录（绝对路径）</div>
+              <div class="cl-create-path-row">
+                <input type="text" id="cl-create-custom" placeholder="/absolute/path/to/project" autocomplete="off">
+                <button class="cl-create-dir-btn" id="cl-create-dir" type="button" title="创建这个目录并选中">创建目录</button>
+              </div>
+            </div>
+          </details>
+          <div class="cl-create-tmux-name-wrap" id="cl-create-tmux-name-wrap">
+            <div class="cl-create-section-label" style="margin-top:8px">tmux session 名称</div>
+            <input type="text" id="cl-create-tmux-name" maxlength="64" placeholder="例如 remote_修复，可用中文" autocomplete="off">
+            <div class="cl-create-help">只创建 tmux session；tmux 会自动带一个初始 zsh window，不启动 Codex。</div>
+          </div>
+          <div class="cl-create-section-label cl-create-codex-only" style="margin-top:8px">Agent</div>
+          <div class="cl-create-agent-list cl-create-codex-only" id="cl-create-agent-list"></div>
+          <div class="cl-create-section-label cl-create-codex-only" style="margin-top:8px">该目录的历史会话</div>
+          <div class="cl-create-session-list cl-create-codex-only" id="cl-create-session-list"></div>
+          <div class="cl-create-section-label cl-create-codex-only" style="margin-top:8px">命令</div>
+          <input type="hidden" id="cl-create-cmd" value="codex">
+          <input type="hidden" id="cl-create-resume-arg" value="">
+          <div class="cl-create-command-list cl-create-codex-only" id="cl-create-command-list"></div>
+          <div class="cl-create-help cl-create-codex-only">将在所选目录执行：<span id="cl-create-command-preview">codex</span></div>
+          <div class="cl-create-actions">
+            <button class="cl-create-cancel" id="cl-create-cancel" type="button">取消</button>
+            <button class="cl-create-confirm" id="cl-create-confirm" type="button">启动</button>
+          </div>
+          <div class="cl-create-status" id="cl-create-status"></div>
+        </div>
+      </div>
+    </div>
+    <div class="rd-worktree-modal" id="rd-worktree-modal" aria-hidden="true">
+      <div class="rd-worktree-dialog" role="dialog" aria-modal="true" aria-labelledby="rd-worktree-title">
+        <div class="rd-worktree-head">
+          <span class="rd-worktree-title" id="rd-worktree-title">Open worktree</span>
+          <button class="rd-worktree-close" id="rd-worktree-close" type="button" aria-label="关闭 worktree 对话框">✕</button>
+        </div>
+        <div class="rd-worktree-source" id="rd-worktree-source">正在读取 Workspace…</div>
+        <div class="rd-worktree-create" id="rd-worktree-create" hidden>
+          <label class="rd-worktree-field">
+            <span>Branch</span>
+            <input id="rd-worktree-branch" type="text" maxlength="255" autocomplete="off" spellcheck="false" placeholder="fix/my-change">
+          </label>
+          <label class="rd-worktree-field">
+            <span>Base</span>
+            <input id="rd-worktree-base" type="text" maxlength="255" autocomplete="off" spellcheck="false" placeholder="main">
+          </label>
+          <label class="rd-worktree-field">
+            <span>Path</span>
+            <input id="rd-worktree-path" type="text" maxlength="4096" autocomplete="off" spellcheck="false" placeholder="/path/to/worktrees/repo-scope-date">
+          </label>
+          <label class="rd-worktree-field">
+            <span>Workspace label</span>
+            <input id="rd-worktree-label" type="text" maxlength="80" autocomplete="off" placeholder="my-change">
+          </label>
+          <div class="rd-worktree-help">新 checkout 固定创建在 ~/study/worktrees，使用独立命名分支，不会改写当前 Workspace。</div>
+        </div>
+        <div class="rd-worktree-open" id="rd-worktree-open">
+          <label class="rd-worktree-filter-wrap">
+            <span aria-hidden="true">⌕</span>
+            <input id="rd-worktree-filter" type="search" autocomplete="off" spellcheck="false" placeholder="filter worktrees" aria-label="筛选 worktree">
+          </label>
+          <div class="rd-worktree-count" id="rd-worktree-count">0 checkouts</div>
+          <div class="rd-worktree-list" id="rd-worktree-list" role="listbox" aria-label="已有 worktree"></div>
+        </div>
+        <div class="rd-worktree-status" id="rd-worktree-status" role="status" aria-live="polite"></div>
+        <div class="rd-worktree-actions">
+          <button class="rd-worktree-cancel" id="rd-worktree-cancel" type="button">Esc cancel</button>
+          <button class="rd-worktree-confirm" id="rd-worktree-confirm" type="button">↵ open</button>
+        </div>
+      </div>
+    </div>
+    <div class="cl-rename-modal" id="cl-rename-modal" aria-hidden="true">
+      <div class="cl-rename-content" role="dialog" aria-modal="true" aria-labelledby="cl-rename-title">
+        <div class="cl-rename-head">
+          <span class="cl-rename-title" id="cl-rename-title">重命名</span>
+          <button class="cl-rename-x" id="cl-rename-close" type="button" aria-label="关闭重命名">✕</button>
+        </div>
+        <div class="cl-rename-body">
+          <div class="cl-create-section-label">目标</div>
+          <div class="cl-rename-target" id="cl-rename-target">—</div>
+          <div class="cl-create-section-label" style="margin-top:8px">新名称</div>
+          <input type="text" id="cl-rename-input" maxlength="80" placeholder="新名称" autocomplete="off">
+          <div class="cl-create-help" id="cl-rename-help">允许中文、空格、下划线和短横线。</div>
+          <div class="cl-rename-actions">
+            <button class="cl-rename-cancel" id="cl-rename-cancel" type="button">取消</button>
+            <button class="cl-rename-confirm" id="cl-rename-confirm" type="button">保存</button>
+          </div>
+          <div class="cl-rename-status" id="cl-rename-status"></div>
+        </div>
+      </div>
+    </div>
+    <div class="cl-confirm-modal" id="cl-confirm-modal" aria-hidden="true">
+      <div class="cl-confirm-content" role="dialog" aria-modal="true" aria-labelledby="cl-confirm-title">
+        <div class="cl-confirm-head">
+          <span class="cl-confirm-title" id="cl-confirm-title">确认操作</span>
+          <button class="cl-confirm-x" id="cl-confirm-close" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="cl-confirm-body">
+          <p class="cl-confirm-message" id="cl-confirm-message"></p>
+          <div class="cl-confirm-actions">
+            <button class="cl-confirm-cancel" id="cl-confirm-cancel" type="button">取消</button>
+            <button class="cl-confirm-ok" id="cl-confirm-ok" type="button">确认</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cl-prompt-modal" id="cl-prompt-modal" aria-hidden="true">
+      <div class="cl-prompt-content" role="dialog" aria-modal="true" aria-labelledby="cl-prompt-title">
+        <div class="cl-prompt-head">
+          <span class="cl-prompt-title" id="cl-prompt-title">输入</span>
+          <button class="cl-prompt-x" id="cl-prompt-close" type="button" aria-label="关闭">✕</button>
+        </div>
+        <div class="cl-prompt-body">
+          <p class="cl-prompt-message" id="cl-prompt-message"></p>
+          <input type="text" id="cl-prompt-input" maxlength="80" autocomplete="off">
+          <div class="cl-prompt-help" id="cl-prompt-help"></div>
+          <div class="cl-prompt-actions">
+            <button class="cl-prompt-cancel" id="cl-prompt-cancel" type="button">取消</button>
+            <button class="cl-prompt-ok" id="cl-prompt-ok" type="button">确定</button>
+          </div>
+          <div class="cl-prompt-status" id="cl-prompt-status"></div>
+        </div>
+      </div>
+    </div>
+    <div class="cl-transcript" id="cl-transcript" role="log" aria-label="Agent 对话历史" aria-live="off" tabindex="0"></div>
+    <div class="cl-empty" id="cl-empty" style="display:none">加载中…</div>
+    <div class="cl-state-bar" id="cl-state-bar" role="status" aria-live="polite">
+      <div class="cl-state-head">
+        <span class="cl-state-spinner" id="cl-state-spinner">⠋</span>
+        <span class="cl-state-label" id="cl-state-label">思考中</span>
+        <span class="cl-state-elapsed" id="cl-state-elapsed">0s</span>
+        <span class="cl-state-extra" id="cl-state-extra"></span>
+      </div>
+      <div class="cl-state-steps" id="cl-state-steps" hidden></div>
+    </div>
+    <button class="cl-newmsg" id="cl-newmsg" type="button" aria-label="跳到最新消息">↓ 新消息</button>
+    <button class="cl-immersive-toggle" id="cl-immersive-toggle" type="button" aria-pressed="false" aria-label="进入沉浸式阅读" title="沉浸式阅读">⛶</button>
+  </div>
+  <div class="cl-composer" id="cl-composer">
+    <div class="cl-cmd-popup" id="cl-cmd-popup"></div>
+    <div class="cl-composer-surface">
+    <!-- Legacy hud nodes kept for header sync; visually merged into toolbar meta -->
+    <div class="cl-hud" id="cl-hud" hidden aria-hidden="true">
+      <span class="cl-hud-label">ctx</span>
+      <div class="cl-hud-bar"><div class="cl-hud-fill" id="cl-hud-fill"></div></div>
+      <span class="cl-hud-pct" id="cl-hud-pct">--</span>
+      <span class="cl-hud-meta" id="cl-hud-meta">--</span>
+    </div>
+    <div class="cl-input-row">
+      <button class="cl-composer-resizer" id="cl-composer-resizer" type="button" role="separator" aria-orientation="horizontal" aria-label="上下拖动调整输入框高度" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" title="上下拖动调整输入框高度"></button>
+      <textarea id="cl-input" rows="1" placeholder="输入 prompt…" enterkeyhint="send" aria-label="向当前 Agent 发送消息" aria-describedby="cl-composer-ctx cl-composer-model"></textarea>
+      <button class="cl-send-square" id="cl-send" type="button" title="发送" aria-label="发送消息" disabled>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z" transform="rotate(-90 12 12)"/></svg>
+      </button>
+    </div>
+    <div class="cl-attachments" id="cl-attachments" aria-live="polite"></div>
+    <div class="cl-composer-toolbar">
+      <div class="cl-actions cl-actions-icons" role="toolbar" aria-label="输入工具">
+        <!-- 图片、简单任务、回退、停止、展开：icon-only, equal hit size -->
+        <label class="cl-ico-btn upload-btn" id="cl-upload-btn" title="图片 / 截图" aria-label="上传图片或截图" tabindex="0" aria-disabled="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M4 7.5A2.5 2.5 0 016.5 5h11A2.5 2.5 0 0120 7.5v9a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 16.5v-9z"/><circle cx="9" cy="10" r="1.4" fill="currentColor" stroke="none"/><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M5.5 16.5l4.2-4.2a1.2 1.2 0 011.6 0L15 16l1.4-1.4a1.2 1.2 0 011.6 0l1.5 1.5"/></svg>
+          <span id="cl-upload-label" class="sr-only">图片</span>
+          <input class="cl-upload-native" type="file" id="cl-upload-input" accept="image/*" multiple>
+        </label>
+        <button class="cl-ico-btn queue-current-btn" id="cl-queue-current" type="button" title="加入简单任务：把当前输入和图片直接排队，空闲后自动发送" aria-label="把当前输入加入简单任务">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M4 7h9M4 12h9M4 17h6M18 11v8M14 15h8"/></svg>
+          <span class="cl-queue-badge" id="cl-queue-badge" aria-hidden="true"></span>
+        </button>
+        <button class="cl-ico-btn esc-btn" id="cl-esc-btn" type="button" title="回退到之前的提问" aria-label="打开回退选择">
+          <svg class="cl-ico-rewind" data-icon="history-rewind" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none">
+            <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.6 8.2A8 8 0 1 1 4 15"/>
+            <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.6 4.5v3.7h3.7M12 7.7v4.7l3 1.8"/>
+          </svg>
+        </button>
+        <button class="cl-ico-btn interrupt-btn" id="cl-interrupt" type="button" title="停止输出：空闲时不可用，工作中可点（需确认）" aria-label="停止输出" disabled>
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></svg>
+        </button>
+        <button class="cl-ico-btn expand-input-btn" id="cl-expand-input" type="button" title="展开 / 收起输入框" aria-label="展开输入框" aria-pressed="false">
+          <svg class="cl-ico-expand" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4"/></svg>
+        </button>
+        <!-- paste & legacy queue-drawer trigger kept off-toolbar; click bottom queue status to inspect -->
+        <button class="paste-btn" id="cl-paste-btn" type="button" hidden title="粘贴" aria-hidden="true">粘贴</button>
+        <button class="queue-btn" id="cl-queue-btn" type="button" hidden title="查看简单任务列表" aria-hidden="true"></button>
+      </div>
+    </div>
+    <div class="cl-queue-panel cl-queue-panel-simple" id="cl-queue-panel" aria-live="polite">
+      <div class="cl-queue-head">
+        <span class="cl-queue-title">简单队列</span>
+        <span class="cl-queue-state" id="cl-queue-state">空闲</span>
+        <button class="cl-queue-close" id="cl-queue-close" type="button" title="收起队列" aria-label="收起预输入队列">×</button>
+      </div>
+      <div class="cl-queue-body">
+        <p class="cl-queue-hint">添加多个任务，CLI 空闲后按顺序执行；关闭网页也会继续。</p>
+        <section class="cl-queue-subsection cl-queue-subsection-live" aria-labelledby="cl-queue-live-title">
+          <div class="cl-queue-subhead" id="cl-queue-live-title">已提交任务</div>
+          <div class="cl-queue-list" id="cl-queue-items"></div>
+        </section>
+        <div class="cl-queue-subhead">新增任务</div>
+        <div class="cl-queue-drafts" id="cl-queue-drafts"></div>
+        <button class="cl-queue-add-draft" id="cl-queue-add-draft" type="button">+ 添加任务</button>
+        <div class="cl-queue-actions cl-queue-actions-simple">
+          <button class="simple primary" id="cl-queue-submit-simple" type="button">开始队列</button>
+          <button class="pause" id="cl-queue-pause" type="button">暂停</button>
+          <button class="resume" id="cl-queue-resume" type="button">继续</button>
+          <button class="new" id="cl-queue-new" type="button" title="清掉当前 pane 的旧队列状态">清空</button>
+        </div>
+        <details class="cl-queue-diagnostics" id="cl-queue-diagnostics">
+          <summary>运行记录</summary>
+          <div class="cl-queue-log" id="cl-queue-log" aria-live="polite"></div>
+        </details>
+      </div>
+    </div>
+    </div>
+    <div class="ws-composer-footer">
+      <div class="ws-statusline" id="ws-statusline" aria-label="当前 Agent 状态">
+        <span id="ws-sl-model" role="button" tabindex="0" aria-controls="cl-hud" aria-expanded="false"></span>
+        <span class="ws-sl-sep" id="ws-sl-model-ctx-sep" aria-hidden="true">·</span>
+        <span id="ws-sl-ctx" title="上下文占用" hidden></span>
+        <span class="ws-sl-sep" id="ws-sl-usage-sep" aria-hidden="true" hidden>·</span>
+        <span id="ws-sl-usage" title="账户用量" hidden></span>
+        <span class="ws-sl-sep" id="ws-sl-location-sep" aria-hidden="true">·</span>
+        <span id="ws-sl-cwd"></span>
+        <span class="ws-sl-sep" id="ws-sl-session-sep" aria-hidden="true">·</span>
+        <span id="ws-sl-session"></span>
+      </div>
+      <div class="cl-composer-meta" id="cl-composer-meta">
+        <span class="cl-composer-ctx" id="cl-composer-ctx" title="上下文占用">ctx --</span>
+        <span class="cl-composer-meta-sep" aria-hidden="true">·</span>
+        <span class="cl-composer-model" id="cl-composer-model" title="当前模型">--</span>
+        <!-- keep id for legacy JS that wrote shortcut text -->
+        <span class="cl-composer-shortcut" id="cl-composer-shortcut">Enter 发送 · Shift+Enter 换行</span>
+        <span class="cl-composer-queue-summary" role="button" tabindex="0" title="点击查看或管理待执行的简单任务"><span class="cl-composer-status-dot" aria-hidden="true"></span><span id="cl-composer-queue-summary" role="status" aria-live="polite"></span></span>
+      </div>
+    </div>
+    <div class="cl-esc-preview cl-rewind-panel" id="cl-esc-preview" aria-labelledby="cl-esc-preview-title" aria-describedby="cl-esc-preview-text">
+      <div class="cl-esc-preview-head">
+        <span id="cl-esc-preview-title">选择回退点</span>
+        <span id="cl-esc-preview-meta" role="status" aria-live="polite">等待打开</span>
+      </div>
+      <div class="cl-rewind-options" id="cl-rewind-options" role="listbox" tabindex="0" aria-label="可回退提问"></div>
+      <div class="cl-rewind-controls" id="cl-rewind-controls" role="toolbar" aria-label="回退选择操作">
+        <button id="cl-rewind-up" type="button" data-rewind-key="Left" title="更早的回退点">↑ 更早</button>
+        <button id="cl-rewind-down" type="button" data-rewind-key="Right" title="较新的回退点">↓ 较新</button>
+        <button class="primary" id="cl-rewind-confirm" type="button" title="确认当前回退位置">确定</button>
+        <button class="cancel" id="cl-rewind-cancel" type="button" title="取消回退">取消</button>
+      </div>
+      <p class="cl-rewind-help" id="cl-esc-preview-text">↑/↓ 逐问查看；第一次确定进入确认，4 秒内再次确定执行回退。</p>
+    </div>
+    <div class="cl-esc-nav cl-cli-nav" id="cl-esc-nav" aria-live="polite">
+      <div class="cl-cli-nav-head">
+        <span class="cl-esc-nav-label" id="cl-cli-nav-label">回退选择</span>
+        <button class="cl-cli-ignore" id="cl-cli-ignore" type="button" title="终端其实已可输入时使用：关闭提示并恢复网页输入，不向终端发送按键" aria-label="忽略此画面并恢复网页输入" hidden>忽略</button>
+        <button class="cl-cli-close" id="cl-cli-close" type="button" title="取消并关闭" aria-label="取消并关闭回退选择">关闭</button>
+      </div>
+      <div class="cl-cli-key-grid" id="cl-cli-key-grid" role="toolbar" aria-label="CLI 选择按键" hidden>
+        <button id="cl-cli-up" type="button" data-cli-key="Up" title="上一个选项">↑</button>
+        <button id="cl-cli-down" type="button" data-cli-key="Down" title="下一个选项">↓</button>
+        <button id="cl-cli-left" type="button" data-cli-key="Left" title="左侧选项">←</button>
+        <button id="cl-cli-right" type="button" data-cli-key="Right" title="右侧选项">→</button>
+        <button type="button" data-cli-key="Space" title="勾选或取消多选项">空格 / 多选</button>
+        <button type="button" data-cli-key="Tab" title="下一个字段或问题">Tab</button>
+        <button type="button" data-cli-key="S-Tab" title="上一个字段或问题">Shift Tab</button>
+        <button type="button" data-cli-key="C-c" title="取消当前选择">Ctrl C</button>
+        <button class="primary" id="cl-cli-confirm" type="button" data-cli-key="Enter" title="确认当前选项">确认</button>
+        <button class="cancel" id="cl-cli-escape" type="button" data-cli-key="Escape" title="返回或取消">Esc</button>
+      </div>
+      <div id="cl-cli-answer-row" class="cl-cli-answer-row">
+        <input id="cl-cli-answer" type="text" maxlength="4096" placeholder="选中终端的自定义回答输入框后填写" aria-label="终端自定义回答">
+        <button id="cl-cli-answer-fill" type="button">填入终端</button>
+      </div>
+      <div class="cl-cli-shortcuts" id="cl-cli-shortcuts" aria-label="当前界面快捷操作" hidden>
+        <button type="button" data-cli-key="C-w">新 worktree</button>
+        <button type="button" data-cli-key="C-s">恢复会话</button>
+        <button class="cancel" type="button" data-cli-key="C-q">退出 Grok</button>
+        <button type="button" data-cli-key="s" title="只对当前会话生效，不改默认模型">仅本会话</button>
+        <button type="button" data-cli-key="Left" title="降低推理强度">强度 ←</button>
+        <button type="button" data-cli-key="Right" title="提高推理强度">强度 →</button>
+      </div>
+    </div>
+    <div class="cl-bottom-tmux-view" id="cl-bottom-tmux-view"></div>
+  </div>
+</div>
+
+<!-- Command Center Panel -->
+<div class="panel" id="command-panel">
+  <div class="cmd-shell">
+    <div class="cmd-top-rail">
+      <div class="cmd-rail-cell">
+        <span class="cmd-rail-label">目录</span>
+        <button class="cmd-directory-button" id="cmd-directory-button" type="button" aria-expanded="false" aria-controls="cmd-directory-picker">
+          <span class="cmd-dir-name" id="cmd-directory-name">加载中…</span>
+          <span class="cmd-dir-badges" id="cmd-directory-badges"></span>
+        </button>
+        <span class="cmd-rail-sub" id="cmd-directory-path">加载中…</span>
+      </div>
+      <div class="cmd-rail-cell">
+        <span class="cmd-rail-label">总管</span>
+        <span class="cmd-rail-value" id="cmd-planner-state">未连接</span>
+        <span class="cmd-rail-sub" id="cmd-planner-meta">—</span>
+      </div>
+      <div class="cmd-rail-cell">
+        <span class="cmd-rail-label">提示词</span>
+        <button class="cmd-prompt-open" id="cmd-prompt-open" type="button">加载中</button>
+        <span class="cmd-rail-sub" id="cmd-prompt-meta">—</span>
+      </div>
+      <div class="cmd-rail-cell">
+        <span class="cmd-rail-label">模式</span>
+        <div class="cmd-select cmd-mode-picker" id="cmd-mode-picker" data-cmd-select="mode">
+          <button class="cmd-select-trigger" id="cmd-mode-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="cmd-mode-menu"><span>自动派发</span></button>
+          <div class="cmd-select-menu" id="cmd-mode-menu" role="listbox" aria-label="Command Center 模式">
+            <button class="cmd-select-option" type="button" role="option" data-cmd-select-value="auto-dispatch" aria-selected="true"><span>自动派发</span></button>
+            <button class="cmd-select-option" type="button" role="option" data-cmd-select-value="plan-only" aria-selected="false"><span>只规划</span></button>
+            <button class="cmd-select-option" type="button" role="option" data-cmd-select-value="dispatch-preview" aria-selected="false"><span>派发预览</span></button>
+            <button class="cmd-select-option" type="button" role="option" data-cmd-select-value="review" aria-selected="false"><span>复核</span></button>
+          </div>
+        </div>
+        <span class="cmd-rail-sub">Phase 1B</span>
+      </div>
+      <div class="cmd-rail-cell summary">
+        <button class="cmd-summary-toggle" id="cmd-summary-toggle" type="button" aria-expanded="false" aria-controls="cmd-summary-popover">
+          <span class="cmd-summary-top">
+            <span class="cmd-rail-label">Worktree 树</span>
+            <span class="cmd-summary-chevron">查看树</span>
+          </span>
+          <span class="cmd-rail-value" id="cmd-summary">只读 shell</span>
+          <span class="cmd-rail-sub" id="cmd-summary-meta">—</span>
+          <span class="cmd-summary-mini-map" id="cmd-summary-mini-map" aria-label="当前目录 Git、Worktree 和会话摘要">
+            <span class="cmd-summary-mini-chip"><span class="k">Git</span><span class="v">—</span></span>
+            <span class="cmd-summary-mini-chip worktree"><span class="k">Worktree</span><span class="v">—</span></span>
+            <span class="cmd-summary-mini-chip worker"><span class="k">会话</span><span class="v">—</span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="cmd-summary-popover" id="cmd-summary-popover" aria-hidden="true">
+      <div class="cmd-summary-panel-head">
+        <div>
+          <div class="cmd-summary-panel-title">Worktree 树状结构</div>
+          <div class="cmd-summary-panel-sub" id="cmd-summary-panel-sub">点击 Command 右上 Worktree 树按钮展开或收起。</div>
+        </div>
+      </div>
+      <div class="cmd-summary-grid" id="cmd-summary-grid"></div>
+      <div class="cmd-worktree-map" id="cmd-worktree-map"></div>
+    </div>
+    <div class="cmd-directory-picker" id="cmd-directory-picker" aria-hidden="true">
+      <div class="cmd-picker-head">
+        <input class="cmd-picker-search" id="cmd-directory-search" type="search" placeholder="搜索目录 / 路径 / 分支" autocomplete="off">
+        <button class="cmd-picker-close" id="cmd-directory-close" type="button" aria-label="关闭目录选择">×</button>
+        <div class="cmd-picker-hint">当前目录、有会话目录优先；目录详情在右上“概览”展开。</div>
+      </div>
+      <div class="cmd-directory-list" id="cmd-directory-list"></div>
+    </div>
+    <div class="cmd-body">
+      <div class="cmd-main">
+        <main class="cmd-planner" id="cmd-planner">
+          <div class="cmd-planner-head">
+            <div>
+              <div class="cmd-planner-title">总管动态</div>
+              <div class="cmd-planner-meta" id="cmd-planner-head-meta">等待总管状态</div>
+            </div>
+            <div class="cmd-planner-actions">
+              <button class="cmd-mini-btn" id="cmd-refresh" type="button">刷新</button>
+              <button class="cmd-mini-btn cmd-log-toggle" id="cmd-log-toggle" type="button" aria-expanded="false" aria-controls="cmd-diagnostic-panel">日志</button>
+            </div>
+          </div>
+          <div class="cmd-planner-content">
+            <div class="cmd-planner-log" id="cmd-planner-log" aria-live="polite" tabindex="0" aria-label="总管动态历史消息"></div>
+            <section class="cmd-diagnostic-panel" id="cmd-diagnostic-panel" aria-label="Command 诊断日志" aria-hidden="true">
+              <div class="cmd-diagnostic-head">
+                <div class="cmd-diagnostic-title-wrap">
+                  <div class="cmd-diagnostic-title">日志</div>
+                  <div class="cmd-diagnostic-meta" id="cmd-log-meta">等待日志</div>
+                </div>
+                <div class="cmd-diagnostic-actions">
+                  <button class="cmd-mini-btn" id="cmd-log-copy" type="button">复制</button>
+                  <button class="cmd-mini-btn danger" id="cmd-log-clear" type="button">清除</button>
+                </div>
+              </div>
+              <div class="cmd-log-filter" id="cmd-log-filter" role="group" aria-label="日志筛选">
+                <button type="button" data-cmd-log-filter="all" aria-pressed="true">全部</button>
+                <button type="button" data-cmd-log-filter="issue" aria-pressed="false">异常</button>
+                <button type="button" data-cmd-log-filter="dispatch" aria-pressed="false">派发</button>
+                <button type="button" data-cmd-log-filter="integration" aria-pressed="false">集成</button>
+                <button type="button" data-cmd-log-filter="review" aria-pressed="false">验收</button>
+              </div>
+              <div class="cmd-log-list" id="cmd-log-list" aria-live="polite"></div>
+            </section>
+          </div>
+          <div class="cmd-composer">
+            <div class="cmd-compose-left">
+              <div class="cmd-input-row">
+                <div class="cmd-input-stack">
+                  <div class="cmd-composer-mode" id="cmd-composer-mode" role="group" aria-label="输入类型">
+                    <button type="button" data-cmd-composer-mode="task" aria-pressed="true">派发任务</button>
+                    <button type="button" data-cmd-composer-mode="question" aria-pressed="false">项目问答</button>
+                    <button type="button" data-cmd-composer-mode="plan" aria-pressed="false">计划讨论</button>
+                  </div>
+                  <textarea id="cmd-input" placeholder="输入要修改或执行的任务。长计划可直接粘贴；系统会先形成我的任务，再自动派发。" enterkeyhint="send"></textarea>
+                </div>
+                <div class="cmd-primary-actions">
+                  <button class="cmd-send" id="cmd-send" type="button" title="发送给总管" disabled>发送给总管</button>
+                  <button class="cmd-pause" id="cmd-pause-worker" type="button" title="自动判断当前阶段并暂停；需要二次确认" disabled>智能暂停</button>
+                </div>
+              </div>
+              <div class="cmd-actions">
+                <button class="blue" id="cmd-paste" type="button" title="从剪贴板粘贴计划或任务">粘贴</button>
+                <label class="yellow" id="cmd-shot-label" role="button" tabindex="0" title="附加截图">截图<input type="file" id="cmd-shot-input" accept="image/*" multiple></label>
+                <button class="blue" id="cmd-import-bottom" type="button" title="导入或管理更多任务">更多</button>
+                <button id="cmd-open-remote" type="button" title="打开当前 worker 的 Remote 视图">Remote</button>
+                <button class="cmd-secondary-hidden" id="cmd-prompt-bottom" type="button">Prompt</button>
+                <button class="cmd-secondary-hidden" id="cmd-copy-state" type="button">State</button>
+              </div>
+            </div>
+          </div>
+        </main>
+        <button class="cmd-main-splitter" id="cmd-main-splitter" type="button" aria-label="拖动调整总管动态和我的任务区域宽度" aria-orientation="vertical"><span aria-hidden="true"></span></button>
+        <aside class="cmd-sidebar">
+          <section class="cmd-task-panel" aria-label="我的任务队列">
+            <div class="cmd-sidebar-head">
+              <div class="cmd-sidebar-title-wrap">
+                <span class="cmd-sidebar-title">我的任务</span>
+                <span class="cmd-sidebar-sub" id="cmd-task-count">0 我的任务</span>
+              </div>
+              <div class="cmd-sidebar-actions">
+                <button class="cmd-mini-btn" id="cmd-import-open" type="button">导入</button>
+                <button class="cmd-mini-btn" id="cmd-clear-tasks" type="button">清空</button>
+              </div>
+            </div>
+            <div class="cmd-task-queue-summary" id="cmd-task-queue-summary" aria-live="polite"></div>
+            <div class="cmd-task-list" id="cmd-task-list"></div>
+          </section>
+          <button class="cmd-sidebar-splitter" id="cmd-sidebar-splitter" type="button" aria-label="拖动调整我的任务和 TMUX Codex 区域高度" aria-orientation="horizontal"><span aria-hidden="true"></span></button>
+          <section class="cmd-worker-panel" aria-label="当前目录 tmux/Codex 会话">
+            <div class="cmd-worker-panel-head">
+              <div>
+                <div class="cmd-worker-panel-title">TMUX / Codex</div>
+                <div class="cmd-worker-panel-sub" id="cmd-worker-hint">点击块跳转 Remote</div>
+              </div>
+              <div class="cmd-worker-head-actions">
+                <button class="cmd-mini-btn" id="cmd-worker-add" type="button">新增</button>
+                <button class="cmd-mini-btn" id="cmd-worker-consolidate" type="button">整理</button>
+                <button class="cmd-mini-btn" id="cmd-worker-manage" type="button">管理</button>
+                <span class="cmd-count-pill" id="cmd-worker-count">0</span>
+              </div>
+            </div>
+            <div class="cmd-worker-strip" id="cmd-worker-strip" aria-label="当前目录会话列表"></div>
+            <div class="cmd-worker-detail-wrap" id="cmd-worker-detail"></div>
+            <div class="cmd-worker-consolidator" id="cmd-worker-consolidator" aria-hidden="true">
+              <div class="cmd-worker-consolidator-head">
+                <div>
+                  <div class="cmd-worker-consolidator-title">整理 tmux/Codex 会话</div>
+                  <div class="cmd-worker-consolidator-sub">先预览保留和收束清单，再把上下文摘要合并到保留会话。</div>
+                </div>
+                <button class="cmd-mini-btn" id="cmd-worker-consolidator-close" type="button">收起</button>
+              </div>
+              <div class="cmd-worker-consolidator-body">
+                <div class="cmd-worker-consolidator-form">
+                  <label>目标数量
+                    <input id="cmd-worker-consolidate-target" type="number" min="1" max="80" step="1" value="5" inputmode="numeric">
+                  </label>
+                  <label class="cmd-worker-consolidator-check">
+                    <input id="cmd-worker-consolidate-close" type="checkbox" checked>
+                    关闭安全可收束的空闲 tmux 窗口
+                  </label>
+                </div>
+                <div class="cmd-worker-consolidator-actions">
+                  <button class="cmd-mini-btn" id="cmd-worker-consolidate-preview" type="button">预览方案</button>
+                  <button class="cmd-mini-btn primary" id="cmd-worker-consolidate-run" type="button">开始整理</button>
+                </div>
+                <div class="cmd-worker-consolidator-result" id="cmd-worker-consolidate-result" aria-live="polite">
+                  <div class="cmd-worker-empty">输入目标数量后先预览；运行中、需处理、阻塞和绑定任务的会话不会被强制关闭。</div>
+                </div>
+              </div>
+            </div>
+            <div class="cmd-worker-manager" id="cmd-worker-manager" aria-hidden="true">
+              <div class="cmd-worker-manager-head">
+                <div>
+                  <div class="cmd-worker-manager-title">Worker Registry</div>
+                  <div class="cmd-worker-manager-sub">编辑职责、队列策略；删除只影响 Command 调度视图。</div>
+                </div>
+                <button class="cmd-mini-btn" id="cmd-worker-manager-close" type="button">收起</button>
+              </div>
+              <div class="cmd-worker-manager-body">
+                <div class="cmd-worker-manager-list" id="cmd-worker-manager-list"></div>
+                <div class="cmd-worker-editor" id="cmd-worker-editor">
+                  <div class="cmd-worker-editor-grid">
+                    <label>目标 pane
+                      <div class="cmd-select" id="cmd-worker-pane-select" data-cmd-select="worker-pane">
+                        <button class="cmd-select-trigger" id="cmd-worker-pane-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="cmd-worker-pane-menu"><span>选择已有 pane</span></button>
+                        <div class="cmd-select-menu" id="cmd-worker-pane-menu" role="listbox" aria-label="目标 pane"></div>
+                      </div>
+                    </label>
+                    <label>职责 role
+                      <input id="cmd-worker-roles" placeholder="intel, frontend">
+                    </label>
+                    <label>显示名称
+                      <input id="cmd-worker-label" placeholder="Intel 前端">
+                    </label>
+                    <label>队列策略
+                      <div class="cmd-select" id="cmd-worker-queue-policy-select" data-cmd-select="queue-policy">
+                        <button class="cmd-select-trigger" id="cmd-worker-queue-policy-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="cmd-worker-queue-policy-menu"><span>同职责排队</span></button>
+                        <div class="cmd-select-menu" id="cmd-worker-queue-policy-menu" role="listbox" aria-label="队列策略">
+                          <button class="cmd-select-option" type="button" role="option" data-cmd-select-value="role_queue" aria-selected="true"><span>同职责排队</span></button>
+                          <button class="cmd-select-option" type="button" role="option" data-cmd-select-value="manual_only" aria-selected="false"><span>只手动指定</span></button>
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                  <label>工作范围
+                    <input id="cmd-worker-scope" placeholder="page:intel / module:data / shared:qa">
+                  </label>
+                  <label>能力标签
+                    <input id="cmd-worker-capabilities" placeholder="frontend, telegram-flow, api">
+                  </label>
+                  <label>备注
+                    <textarea id="cmd-worker-notes" placeholder="这个 worker 负责什么、不要碰哪些区域。"></textarea>
+                  </label>
+                  <label>初始 Prompt
+                    <textarea id="cmd-worker-initial" placeholder="新增窗口或登记后要发给该 Codex 的初始说明。"></textarea>
+                  </label>
+                  <div class="cmd-worker-editor-row">
+                    <label class="cmd-worker-editor-check"><input id="cmd-worker-send-initial" type="checkbox"> 保存后发送初始 Prompt</label>
+                    <label class="cmd-worker-editor-check"><input id="cmd-worker-auto-spawn" type="checkbox"> 自动新增 tmux/Codex</label>
+                  </div>
+                  <div class="cmd-worker-editor-actions">
+                    <button class="cmd-mini-btn" id="cmd-worker-save" type="button">保存登记</button>
+                    <button class="cmd-mini-btn" id="cmd-worker-spawn" type="button">自动新增</button>
+                    <button class="cmd-mini-btn danger" id="cmd-worker-remove" type="button">移出调度</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="cmd-worker-popover" id="cmd-worker-popover" role="tooltip" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <div class="cmd-drawer" id="cmd-prompt-drawer" aria-hidden="true">
+    <div class="cmd-drawer-panel">
+      <div class="cmd-drawer-head">
+        <span class="cmd-drawer-title">提示词设置</span>
+        <button class="cmd-drawer-close" id="cmd-prompt-close" type="button">×</button>
+      </div>
+      <div class="cmd-drawer-body">
+        <div>
+          <div class="cmd-field-label">目录</div>
+          <div class="cmd-prompt-path" id="cmd-prompt-path">—</div>
+        </div>
+        <div class="cmd-prompt-status">
+          <div class="chip"><span class="k">配置</span><span class="v" id="cmd-prompt-profile-state">—</span></div>
+          <div class="chip"><span class="k">模式</span><span class="v" id="cmd-prompt-mode-state">自动派发</span></div>
+          <div class="chip"><span class="k">存储</span><span class="v">应用数据</span></div>
+        </div>
+        <div class="cmd-prompt-editor">
+          <div class="cmd-field-label">提示词</div>
+          <textarea class="cmd-prompt-text" id="cmd-prompt-body" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="cmd-drawer-actions">
+        <button id="cmd-prompt-restart" type="button">重启总管</button>
+        <button class="danger" id="cmd-prompt-reset" type="button">恢复默认</button>
+        <button id="cmd-prompt-copy" type="button">复制</button>
+        <button class="primary" id="cmd-prompt-save" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+  <div class="cmd-drawer" id="cmd-dispatch-drawer" aria-hidden="true">
+    <div class="cmd-drawer-panel cmd-dispatch-panel">
+      <div class="cmd-drawer-head">
+        <span class="cmd-drawer-title">派发给 Codex</span>
+        <button class="cmd-drawer-close" id="cmd-dispatch-close" type="button">×</button>
+      </div>
+      <div class="cmd-dispatch-body">
+        <div class="cmd-dispatch-warning" id="cmd-dispatch-warning">
+          这一步会把下方 prompt 真实发送到目标 tmux/Codex worker。发送后任务会从“未派发”进入“派发中 / 执行中”。
+        </div>
+        <div class="cmd-dispatch-grid">
+          <div class="cmd-dispatch-field"><span class="k">目标 worker</span><span class="v" id="cmd-dispatch-worker">—</span></div>
+          <div class="cmd-dispatch-field"><span class="k">tmux 会话 / 窗口</span><span class="v" id="cmd-dispatch-session">—</span></div>
+          <div class="cmd-dispatch-field"><span class="k">工作目录</span><span class="v" id="cmd-dispatch-cwd">—</span></div>
+          <div class="cmd-dispatch-field"><span class="k">状态</span><span class="v" id="cmd-dispatch-status">—</span></div>
+        </div>
+        <div class="cmd-dispatch-prompt">
+          <div class="cmd-field-label">任务 Prompt</div>
+          <pre id="cmd-dispatch-prompt">—</pre>
+        </div>
+      </div>
+      <div class="cmd-drawer-actions">
+        <button id="cmd-dispatch-cancel" type="button">取消</button>
+        <button class="primary" id="cmd-dispatch-confirm" type="button">发送到 Codex</button>
+      </div>
+    </div>
+  </div>
+  <div class="cmd-import" id="cmd-import-modal" aria-hidden="true">
+    <div class="cmd-import-panel">
+      <div class="cmd-drawer-head">
+        <span class="cmd-drawer-title">plan batch import preview</span>
+        <button class="cmd-drawer-close" id="cmd-import-close" type="button">×</button>
+      </div>
+      <div class="cmd-import-body">
+        <textarea class="cmd-import-text" id="cmd-import-text" placeholder="每行一个任务，或粘贴 Markdown checklist" spellcheck="false"></textarea>
+        <pre class="cmd-import-preview" id="cmd-import-preview">等待导入…</pre>
+      </div>
+      <div class="cmd-drawer-actions">
+        <button id="cmd-import-preview-btn" type="button">预览</button>
+        <button class="primary" id="cmd-import-apply" type="button">加入队列</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- More Panel -->
+<div class="panel" id="more-panel">
+  <div class="more-wrap">
+    <div class="more-section" style="margin-top:8px">开发上下文</div>
+    <div class="more-card" id="card-worktree-dashboard">
+      <div class="mc-head">
+        <div class="mc-icon" style="font-size:22px">▦</div>
+        <div class="mc-info">
+          <div class="mc-title">Worktree 树状表盘</div>
+          <div class="mc-desc">按 cwd 实时归组：repo / worktree / tmux window / Codex 会话</div>
+        </div>
+        <button class="mc-action" id="btn-worktree-refresh">扫描</button>
+      </div>
+      <div class="mc-body" id="worktree-dashboard-body" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Panel -->
+<div class="panel" id="settings-panel">
+  <div class="settings-wrap">
+    <div class="settings-card" id="host-switch-card">
+      <div class="settings-title">当前主机</div>
+      <div class="settings-sub" id="host-switch-sub">本页所连接的机器</div>
+      <div id="host-switch-settings"></div>
+    </div>
+    <div class="settings-card">
+      <div class="settings-title">当前线路</div>
+      <div class="settings-sub" id="route-sub">--</div>
+      <div class="settings-row">
+        <div class="grow" id="route-host" style="font:12px ui-monospace,SFMono-Regular,Menlo,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+        <div class="v" id="route-badge">--</div>
+      </div>
+    </div>
+    <div class="settings-card">
+      <div class="settings-title">延迟日志</div>
+      <div class="settings-sub" id="rtt-log-sub">采样中…</div>
+      <div class="settings-row">
+        <div class="grow">中位数（p50）</div>
+        <div class="v" id="rtt-median">--</div>
+      </div>
+      <div class="settings-row">
+        <div class="grow">最近一次</div>
+        <div class="v" id="rtt-last">--</div>
+      </div>
+      <div class="settings-row">
+        <div class="grow">最小 / 最大</div>
+        <div class="v" id="rtt-minmax">-- / --</div>
+      </div>
+      <div class="settings-row">
+        <div class="grow">p90</div>
+        <div class="v" id="rtt-p90">--</div>
+      </div>
+    </div>
+    <div class="settings-card">
+      <div class="settings-title">终端缩放</div>
+      <div class="settings-sub">调整 Terminal 字体大小</div>
+      <div class="settings-row">
+        <button id="setting-zoom-out" type="button" title="缩小">A-</button>
+        <button id="setting-zoom-in" type="button" title="放大">A+</button>
+        <div class="grow">当前字号</div>
+        <div class="v" id="setting-zoom-value">14px</div>
+      </div>
+    </div>
+    <div class="settings-card">
+      <div class="settings-title">Mini 页面缩放</div>
+      <div class="settings-sub">默认：iPhone 80% · 安卓 180%（窄屏会按宽度自适应，上限 200%）· 桌面 100%。页面缩放、终端字号和 Agent 字号仅在当前浏览器保存，iOS、Android、桌面分别设置；请用这里的按钮改大小，不要用浏览器「桌面版网站」或捏合缩放。</div>
+      <div class="settings-row">
+        <button id="setting-page-zoom-out" type="button" title="缩小 Mini 页面">−</button>
+        <button id="setting-page-zoom-reset" type="button" title="恢复平台默认">默认</button>
+        <button id="setting-page-zoom-in" type="button" title="放大 Mini 页面">+</button>
+        <div class="grow">当前比例</div>
+        <div class="v" id="setting-page-zoom-value">100%</div>
+      </div>
+    </div>
+    <div class="settings-card">
+      <div class="settings-title">Agent 工作页</div>
+      <div class="settings-sub">默认使用 workspace Agent tabs；需要旧 Session / Workspace / Agent 条时可临时恢复。</div>
+      <label class="settings-row settings-toggle-row" for="setting-show-bottom-tmux">
+        <span class="grow">显示底部 tmux 条</span>
+        <input id="setting-show-bottom-tmux" type="checkbox" role="switch" aria-label="显示底部 tmux 条">
+      </label>
+    </div>
+    <div class="settings-card">
+      <div class="settings-title">显示效果</div>
+      <div class="settings-sub" id="style-current">当前：termius-green</div>
+      <div class="style-grid">
+        <button class="style-item" type="button" data-style="termius-green">
+          <div class="name">1. termius-green</div>
+          <div class="desc">深黑底 + 亮绿高对比（Termius 风格）</div>
+          <div class="demo">echo "hello world" && ls -la</div>
+        </button>
+        <button class="style-item" type="button" data-style="popular-2025-tokyo-night">
+          <div class="name">2. popular-2025-tokyo-night</div>
+          <div class="desc">Tokyo Night 深蓝灰，阅读更柔和</div>
+          <div class="demo">git status && npm run build</div>
+        </button>
+        <button class="style-item" type="button" data-style="kaku-light-day">
+          <div class="name">3. kaku-light-day</div>
+          <div class="desc">Kaku Light 暖白纸面，黑墨正文，青绿链接与克制蓝色交互</div>
+          <div class="demo">cat README.md && python3 main.py</div>
+        </button>
+        <button class="style-item" type="button" data-style="grok-dark-knight">
+          <div class="name">4. grok-dark-knight</div>
+          <div class="desc">Grok CLI Dark Knight：近纯黑底 + 淡紫强调 + 橄榄绿状态</div>
+          <div class="demo">grok --resume · Turn completed</div>
+        </button>
+        <button class="style-item" type="button" data-style="sage-day">
+          <div class="name">5. 淡绿护眼</div>
+          <div class="desc">淡绿纸面与深灰绿文字，适合白天阅读</div>
+          <div class="demo">git status · 准备就绪</div>
+        </button>
+        <button class="style-item" type="button" data-style="comfort-night">
+          <div class="name">6. 舒适夜间</div>
+          <div class="desc">暖炭灰底与柔和米灰文字，减少夜间刺眼感</div>
+          <div class="demo">git diff · 静心专注</div>
+        </button>
+      </div>
+    </div>
+    <div class="settings-card">
+      <div class="settings-title">界面字体</div>
+      <div class="settings-sub" id="font-current">当前：系统默认</div>
+      <div class="font-grid" role="listbox" aria-label="界面字体">
+        <button class="font-item active" type="button" data-font="default" role="option" aria-selected="true">
+          <div class="name">1. 系统默认</div>
+          <div class="desc">系统 UI + SF Mono / Menlo，最轻、不加载额外字体文件</div>
+          <div class="demo">Spaces · 远程 Agent · git status</div>
+        </button>
+        <button class="font-item" type="button" data-font="maple" role="option" aria-selected="false">
+          <div class="name">2. Maple 中文编程等宽</div>
+          <div class="desc">本地 Maple Mono CN：圆角中英编程混排（约 5MB，中文也会变）</div>
+          <div class="demo">function 你好() { return worktree; }</div>
+        </button>
+        <button class="font-item" type="button" data-font="sarasa" role="option" aria-selected="false">
+          <div class="name">3. 更纱黑体等宽</div>
+          <div class="desc">本地 Sarasa Mono SC：中文编程标配等宽（约 8MB，中英都会变）</div>
+          <div class="demo">function 你好() { return 0O1lI; }</div>
+        </button>
+      </div>
+      <div class="font-live-preview" id="font-live-preview" aria-live="polite">
+        <div class="lbl" id="font-live-label">实时预览（切换字体后这里必须跟着变）</div>
+        <div class="font-live-fp" id="font-live-fp">实际字体：—</div>
+        <pre id="font-live-sample">function hello(name) {
+  // 中英混排 · git status · worktree
+  return `你好, ${name} — 0O1lI {}=&gt;`;
+}
+远程工作台 · Agent · Spaces · 已完成</pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 终端快捷栏 utility group：Session / Exit -->
+<div id="right-bar">
+  <span id="rtt-display" class="rtt">--</span>
+  <button class="tb-btn" id="herdr-nav-btn" style="color:var(--blue);border-color:var(--blue)" title="切换 Herdr Workspace 或 tab" aria-label="切换 Herdr Workspace 或 tab"><span>⇄</span><span class="right-shortcut-label">切换</span></button>
+  <button class="tb-btn" id="term-image-btn" type="button" aria-label="上传图片到当前 Agent" title="上传、移除图片后插入终端" aria-haspopup="dialog">图片</button>
+  <button class="tb-btn" id="term-queue-btn" style="color:var(--yellow);border-color:var(--yellow)" title="任务队列：空闲时自动逐条发送给当前 Agent" aria-label="打开任务队列" aria-haspopup="dialog"><span>≡</span><span class="right-shortcut-label">队列</span></button>
+  <button class="tb-btn" id="home-btn" style="color:var(--green);border-color:var(--green)" title="选择 Session" aria-label="选择 Session"><span>H</span><span class="right-shortcut-label">Session</span></button>
+  <button class="tb-btn btn-exit" id="exit-btn" title="退出 Session，返回系统终端" aria-label="退出 Session，返回系统终端"><span>X</span><span class="right-shortcut-label">退出</span></button>
+</div>
+
+<!-- 手机端 Herdr Workspace / tab 原生切换；避免桌面 TUI 在窄屏裁掉点击目标。 -->
+<div id="herdr-nav-picker" class="terminal-session-picker terminal-herdr-nav-picker" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="herdr-nav-title">
+  <div class="terminal-session-dialog" role="document">
+    <div class="terminal-session-head">
+      <div id="herdr-nav-title" class="terminal-session-title">切换 Workspace / tab</div>
+      <div class="terminal-session-subtitle">直接使用 Herdr 原生 focus，不依赖窄屏 TUI 点击坐标</div>
+    </div>
+    <div id="herdr-nav-list" class="terminal-session-list" aria-live="polite"></div>
+    <button id="herdr-nav-cancel" class="terminal-session-cancel" type="button">取消</button>
+  </div>
+</div>
+
+<!-- 终端页简单队列：与 Agent 页共用 /files-api/term/queue，按当前 pane 排队 -->
+<div id="term-queue-panel" class="terminal-session-picker term-queue-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="term-queue-title">
+  <div class="terminal-session-dialog term-queue-sheet" role="document">
+    <div class="term-queue-head">
+      <div class="term-queue-heading">
+        <div id="term-queue-title" class="terminal-session-title">任务队列</div>
+        <div id="term-queue-target" class="terminal-session-subtitle">正在确定目标 pane…</div>
+      </div>
+      <button id="term-queue-close" class="term-queue-btn" type="button" aria-label="关闭任务队列">关闭</button>
+    </div>
+    <div id="term-queue-status" class="term-queue-status" role="status" aria-live="polite"></div>
+    <div id="term-queue-list" class="term-queue-list" aria-label="队列任务"></div>
+    <div class="term-images" id="term-queue-images"></div>
+    <div class="term-image-picker"><button id="term-queue-image-pick" class="term-queue-btn" type="button">添加图片</button><span>最多 6 张，可移除</span><input id="term-queue-image-input" type="file" accept="image/*" multiple hidden></div>
+    <div class="term-queue-compose">
+      <textarea id="term-queue-input" rows="3" maxlength="20000" placeholder="输入要排队的任务；当前任务结束后自动发送" aria-label="排队任务内容"></textarea>
+      <button id="term-queue-add" class="term-queue-btn primary" type="button">加入队列</button>
+    </div>
+    <div class="term-queue-actions">
+      <button id="term-queue-toggle" class="term-queue-btn" type="button">暂停</button>
+      <button id="term-queue-reset" class="term-queue-btn danger" type="button">清空等待项</button>
+    </div>
+  </div>
+</div>
+
+<div id="term-image-panel" class="terminal-session-picker term-queue-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="term-image-title">
+  <div class="terminal-session-dialog term-queue-sheet" role="document">
+    <div class="term-queue-head"><div><div id="term-image-title" class="terminal-session-title">上传图片</div><div id="term-image-target" class="terminal-session-subtitle"></div></div><button id="term-image-close" class="term-queue-btn" type="button">关闭</button></div>
+    <div class="term-images" id="term-terminal-images"></div>
+    <div class="term-image-picker"><button id="term-terminal-image-pick" class="term-queue-btn" type="button">选择图片</button><span>最多 6 张，可移除</span><input id="term-terminal-image-input" type="file" accept="image/*" multiple hidden></div>
+    <button id="term-image-insert" class="term-queue-btn primary" type="button" disabled>插入终端，不发送</button>
+  </div>
+</div>
+
+<div id="term-quota-panel" class="terminal-session-picker term-queue-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="term-quota-title">
+  <div class="terminal-session-dialog term-queue-sheet">
+    <div class="term-queue-head"><strong id="term-quota-title">当前模型剩余额度</strong><button id="term-quota-close" class="term-queue-btn" type="button">关闭</button></div>
+    <div id="term-quota-status" role="status"></div>
+    <div id="term-quota-list"></div>
+    <small>账户额度可能由多个 CLI 共用；OpenCode 等工具取决于所选模型的服务商。这里不把历史 token 用量当成余额。</small>
+    <button id="term-quota-refresh" class="term-queue-btn" type="button">刷新额度</button>
+  </div>
+</div>
+
+<!-- Herdr Session 选择浮窗 -->
+<div id="tmux-picker" class="terminal-session-picker" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="tmux-picker-title">
+  <div class="terminal-session-dialog" role="document">
+    <div class="terminal-session-head">
+      <div id="tmux-picker-title" class="terminal-session-title">选择 Session</div>
+      <div class="terminal-session-subtitle">可先切换主机，再进入该 Session 当前聚焦的终端</div>
+    </div>
+    <div id="tmux-host-switch" class="rd-host-switch terminal-host-switch" aria-label="主机"></div>
+    <div id="tmux-picker-list" class="terminal-session-list" aria-live="polite"></div>
+    <button id="tmux-picker-cancel" class="terminal-session-cancel" type="button">取消</button>
+  </div>
+</div>
+
+<!-- 快捷栏折叠/展开，初始化后移入 #tb -->
+<button id="tb-toggle" title="收起/展开快捷键栏">▼</button>
+
+<!-- MD Viewer -->
+<div id="md-viewer">
+  <div class="md-header">
+    <button class="back" id="md-back">←</button>
+    <div class="title" id="md-title"></div>
+    <button class="back" id="md-download" style="margin-left:auto;font-size:14px">⬇</button>
+  </div>
+  <div class="md-body" id="md-body"></div>
+</div>
+
+<!-- HTML Viewer -->
+<div id="html-viewer">
+  <div class="md-header">
+    <button class="back" id="html-back">←</button>
+    <div class="title" id="html-title"></div>
+    <button class="back" id="html-download" style="margin-left:auto;font-size:14px">⬇</button>
+  </div>
+  <iframe id="html-frame" sandbox="allow-same-origin"></iframe>
+</div>
+
+<!-- Image Viewer -->
+<div id="img-viewer" onclick="this.classList.remove('open')">
+  <img id="img-preview" src="">
+</div>
+
+<!-- 断线重连覆盖层 -->
+<div id="reconnect-overlay">
+  <div class="rc-msg">连接已断开</div>
+  <button class="rc-btn" id="rc-btn">重新连接</button>
+  <div class="rc-countdown" id="rc-countdown"></div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Copy Fallback Panel -->
+<div id="copy-sheet" aria-hidden="true">
+  <div class="panel">
+    <div class="hd">
+      <span>复制内容（iPhone 可直接点“复制”）</span>
+      <div class="actions">
+        <button id="copy-now-btn">复制</button>
+        <button id="copy-select-btn">全选</button>
+        <button id="copy-close-btn">关闭</button>
+      </div>
+    </div>
+    <textarea id="copy-text" readonly autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+  </div>
+</div>
+
+<div id="paste-sheet" aria-hidden="true">
+  <div class="panel">
+    <div class="hd">
+      <span>长按下方输入框粘贴内容</span>
+      <div class="actions">
+        <button class="send" id="paste-send-btn">发送</button>
+        <button id="paste-close-btn">关闭</button>
+      </div>
+    </div>
+    <textarea id="paste-text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="在此粘贴内容…"></textarea>
+  </div>
+</div>
+
+<!-- Hidden upload input -->
+<input type="file" id="upload-input" multiple aria-labelledby="btn-upload">
+
+</div><!-- /#scale-root -->
+</div><!-- /#viewport-shell -->
+
+<script src="/vendor/xterm/xterm.min.js"></script>
+<script src="/vendor/xterm/addon-fit.min.js"></script>
+<script src="/mini-assets/terminal-paste.js?v=20260721-image-paste2"></script>
+<script src="/mini-core.js?v=20260903-pagescale-v12"></script>
+<script src="/mini-files.js?v=20260714-classic-herdr79"></script>
+<script src="/mini-command.js?v=20260714-classic-herdr79"></script>
+<script src="/mini-file-viewers.js?v=20260802-mobile-composer1"></script>
+<script src="/mini-terminal-state.js?v=20260714-classic-herdr79"></script>
+<script src="/mini-agent.js?v=20260816-p7-empty1"></script>
+<script src="/mini-more.js?v=20260903-pagescale-v12"></script>
+<script src="/mini-terminal.js?v=20260813-host-switch3"></script>
+<script src="/mini-boot.js?v=20260716-initial-tab-order"></script>
+
+</body>
+</html>

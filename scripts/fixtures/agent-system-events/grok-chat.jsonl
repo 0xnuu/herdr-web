@@ -1,0 +1,5 @@
+{"type":"system","content":"HIDDEN_GROK_SYSTEM_PROMPT Authorization: Bearer fixture-secret"}
+{"type":"user","synthetic_reason":"project_instructions","content":"HIDDEN_GROK_PROJECT_INSTRUCTIONS fixture-project-instructions"}
+{"type":"user","synthetic_reason":"system_reminder","content":[{"type":"input_text","text":"HIDDEN_GROK_SYSTEM_REMINDER fixture-system-reminder"}]}
+{"type":"user","prior_turn_interrupt":"mid_turn_abort","content":[{"type":"input_text","text":"检查图片和重连状态"}]}
+{"type":"assistant","content":"已继续处理。"}

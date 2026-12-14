@@ -1,0 +1,32 @@
+# Environments & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local overrides & runtime state
+terminal-web/devices.json
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+.remote-code/
+
+# Python
+file-server/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node & frontend build outputs
+node_modules/
+terminal-web/node_modules/
+scripts/node_modules/
+terminal-web/dist/
+
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/

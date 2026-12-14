@@ -1,0 +1,57 @@
+{
+  "protocol_version": 2,
+  "backend": "codex",
+  "pane_id": "%42",
+  "stream_id": "stream-1",
+  "session_id": "sess-1",
+  "source": "jsonl",
+  "source_generation": "gen-1",
+  "state": {"status": "streaming", "since_seconds": 3},
+  "hud": {
+    "model": "gpt-5.3-codex",
+    "model_alias": "gpt-5.3",
+    "context_used": 128000,
+    "context_total": 272000,
+    "context_pct": 47.1,
+    "last_output": 420,
+    "runtime": {
+      "model": {
+        "id": "gpt-5.3-codex",
+        "label": "gpt-5.3-codex-very-long-name-that-must-truncate",
+        "source": "session_meta",
+        "available": true
+      },
+      "context": {
+        "used_tokens": 128000,
+        "limit_tokens": 272000,
+        "percent": 47.1,
+        "output_tokens": 420,
+        "source": "token_count",
+        "available": true
+      },
+      "usage": {
+        "available": true,
+        "five_hour": {
+          "used_percent": 36.5,
+          "window_minutes": 300,
+          "resets_at": "2026-07-13T08:00:00+08:00",
+          "available": true
+        },
+        "week": {
+          "used_percent": 12.0,
+          "window_minutes": 10080,
+          "resets_at": "2026-07-20T00:00:00+08:00",
+          "available": true
+        }
+      }
+    }
+  },
+  "page": {
+    "kind": "snapshot",
+    "has_more_before": true,
+    "before_cursor": "ts-0",
+    "after_cursor": "ts-80",
+    "reset_required": false
+  },
+  "messages": []
+}
