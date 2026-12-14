@@ -23,12 +23,15 @@ jobs:
         run: |
           python -m py_compile $(find file-server -type f -name '*.py')
       - name: Run contract and unit tests
+        env:
+          REMOTE_CODE_QUEUE_DB: /tmp/remote-code-ci-queue.sqlite3
+          PREINPUT_QUEUE_DISABLE: "1"
         run: |
           for test_file in scripts/test_*.py; do
             echo "=== Running $test_file ==="
             python "$test_file"
           done
-          python -m unittest discover -s file-server/tests -p 'test_*.py'
+          PYTHONPATH=file-server python -m unittest discover -s file-server/tests -p 'test_*.py'
 
   frontend:
     name: Frontend Tests, XSS Audit & Build

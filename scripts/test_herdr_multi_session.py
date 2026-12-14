@@ -35,17 +35,62 @@ class HerdrMultiSessionTests(unittest.IsolatedAsyncioTestCase):
             parse_herdr_resource_id("herdr:../../../../../tmp/herdr-review-target:p1")
 
     async def test_inventory_lists_default_and_remote_code(self) -> None:
-        sessions = await list_herdr_sessions(include_snapshot=True)
+        rows = [
+            {
+                "name": "default",
+                "is_default": True,
+                "session_dir": "/tmp/herdr-default",
+                "config_dir": "/tmp/herdr-default",
+                "socket_path": "/tmp/herdr-default.sock",
+                "session_json": "/tmp/herdr-default.json",
+            },
+            {
+                "name": "remote-code",
+                "is_default": False,
+                "session_dir": "/tmp/herdr-remote-code",
+                "config_dir": "/tmp/herdr-remote-code",
+                "socket_path": "/tmp/herdr-remote-code.sock",
+                "session_json": "/tmp/herdr-remote-code.json",
+            },
+        ]
+
+        async def probe(name, *_args, **_kwargs):
+            return {
+                "running": True,
+                "available": True,
+                "connected": True,
+                "focused_pane_id": f"herdr:{name}:w1:p1",
+                "workspaces": [],
+                "project_workspaces": [],
+                "panes": [
+                    {
+                        "id": f"herdr:{name}:w1:p1",
+                        "native_pane_id": "w1:p1",
+                        "runtime_session": name,
+                    }
+                ],
+                "agents": 1,
+                "workspace_count": 1,
+                "project_workspace_count": 1,
+            }
+
+        settings = SimpleNamespace(
+            herdr_session="remote-code",
+            herdr_schema_path=Path("/tmp/schema.json"),
+            herdr_allowed_protocols=(22,),
+        )
+        with (
+            patch.object(herdr_inventory, "_discover_session_dirs", return_value=rows),
+            patch.object(herdr_inventory, "_probe_session", side_effect=probe),
+            patch.object(herdr_inventory, "get_settings", return_value=settings),
+        ):
+            sessions = await list_herdr_sessions(include_snapshot=True)
         names = [row["name"] for row in sessions]
         self.assertIn("default", names)
         self.assertIn("remote-code", names)
         by_name = {row["name"]: row for row in sessions}
-        # WEB primary should be remote-code in production config
         self.assertTrue(by_name["remote-code"].get("primary") or by_name["remote-code"].get("web"))
         self.assertTrue(by_name["default"].get("is_default"))
-        # A backend may legitimately exist in multiple named sessions. Isolation
-        # is carried by the runtime_session namespace and stable resource ID.
-        self.assertIn("remote-code", by_name)
         resource_ids: list[str] = []
         for row in sessions:
             pane_ids = {
