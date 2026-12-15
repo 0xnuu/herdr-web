@@ -4,6 +4,30 @@
 
 [English](./README.md) | 简体中文
 
+[![CI](https://github.com/0xnuu/herdr-web/actions/workflows/ci.yml/badge.svg)](https://github.com/0xnuu/herdr-web/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
+
+---
+
+## 界面预览
+
+### 电脑端工作台（会话目录栏 + Codex 实时对话 + 用量与队列状态）
+![Herdr Web 电脑端工作台](./docs/screenshots/desktop-workspace.png)
+
+### 手机浏览器端（AI 助手远程控制 & 远程文件管理）
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/screenshots/mobile-agent.png" alt="手机端 Codex 控制台" width="320" /><br />
+      <sub><b>手机端 Agent 工作台</b> — Codex 实时输出、上下文/额度与输入区</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/screenshots/mobile-files.png" alt="手机端远程文件管理" width="320" /><br />
+      <sub><b>远程文件管理</b> — 根目录隔离浏览、上传、编辑与预览</sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## 为什么做 Herdr Web？

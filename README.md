@@ -4,6 +4,30 @@
 
 English | [简体中文](./README.zh-CN.md)
 
+[![CI](https://github.com/0xnuu/herdr-web/actions/workflows/ci.yml/badge.svg)](https://github.com/0xnuu/herdr-web/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
+
+---
+
+## Screenshots
+
+### Desktop Workspace (Session Rail + Codex CLI + Live HUD + Queue)
+![Herdr Web Desktop Workspace](./docs/screenshots/desktop-workspace.png)
+
+### Mobile Browser (Agent Control & Remote Files)
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/screenshots/mobile-agent.png" alt="Mobile Codex Workspace" width="320" /><br />
+      <sub><b>Mobile Agent Workspace</b> — Codex live transcript, CTX/Usage footer &amp; composer</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/screenshots/mobile-files.png" alt="Mobile Remote File Manager" width="320" /><br />
+      <sub><b>Remote File Manager</b> — Root-confined browse, edit, upload &amp; preview</sub>
+    </td>
+  </tr>
+</table>
+
 ---
 
 ## Why Herdr Web?
