@@ -109,6 +109,18 @@ In another terminal, start the backend API:
 ./scripts/start-dev.sh
 ```
 
+On Linux, you can instead run both as user-level systemd services
+(templates in `scripts/systemd/`, rendered with this checkout's path):
+
+```bash
+./scripts/install-systemd-services.sh --enable
+loginctl enable-linger "$USER"   # keep the services running after logout
+systemctl --user status herdr-server herdr-web-api
+```
+
+On macOS, `./scripts/install-herdr-service.sh` installs the equivalent
+launchd service for the Herdr server.
+
 ### 4. Serve the Web UI with Nginx
 
 Point `terminal-web/nginx.conf` (`$web_root`) to your built `terminal-web/dist/` directory (plus `portal-login.html`, `portal.html`, and `portal-assets/`), start Nginx, and open:

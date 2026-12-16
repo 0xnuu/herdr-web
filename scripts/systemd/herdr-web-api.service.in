@@ -1,0 +1,16 @@
+[Unit]
+Description=Herdr Web API (FastAPI/uvicorn)
+After=network.target herdr-server.service
+Wants=herdr-server.service
+
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@
+# start-dev.sh sources @ROOT@/.env (so ~ in FILE_ROOT etc. expands as in a
+# shell, which systemd EnvironmentFile would not do) and execs uvicorn.
+ExecStart=@BASH_BIN@ @ROOT@/scripts/start-dev.sh
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
