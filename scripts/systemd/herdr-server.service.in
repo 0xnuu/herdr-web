@@ -1,0 +1,13 @@
+[Unit]
+Description=Herdr server (remote-code session) for Herdr Web
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=@ROOT@
+ExecStart=@HERDR_BIN@ --session remote-code server
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
